@@ -326,11 +326,11 @@ public class FirstPersonController : MonoBehaviour
         #region Jump
 
         // Gets input and calls jump method
-        if(enableJump && Input.GetKeyDown(jumpKey) && isGrounded)
+        if(enableJump && Input.GetKeyDown(jumpKey))
         {
             Jump();
         }
-
+        
         #endregion
 
         #region Crouch
@@ -383,8 +383,7 @@ public class FirstPersonController : MonoBehaviour
             {
                 isWalking = false;
             }
-
-            // All movement calculations shile sprint is active
+            // All movement calculations while sprint is active
             if (enableSprint && Input.GetKey(sprintKey) && sprintRemaining > 0f && !isSprintCooldown && isGrounded)
             {
                 targetVelocity = transform.TransformDirection(targetVelocity) * sprintSpeed;
@@ -423,7 +422,10 @@ public class FirstPersonController : MonoBehaviour
                 targetVelocity = transform.TransformDirection(targetVelocity) * walkSpeed;
                 Vector3 velocityChange = moveToTargetVelocity(targetVelocity);
 
-                rb.AddForce(velocityChange, ForceMode.VelocityChange);
+                if (isGrounded)
+                {
+                    rb.AddForce(velocityChange, ForceMode.VelocityChange);
+                }                 
             }
         }
         #endregion
@@ -464,7 +466,7 @@ public class FirstPersonController : MonoBehaviour
         // Adds force to the player rigidbody to jump
         if (isGrounded)
         {
-            rb.AddForce(0f, jumpPower, 0f, ForceMode.Impulse);
+            rb.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
             isGrounded = false;
         }
 
