@@ -232,7 +232,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a6f9c107dcc58df41a1ea400cf26cfc6, type: 2}
+  - {fileID: 2100000, guid: 9fd7a904ff3def142b8599ec6b838709, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -682,7 +682,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 1166457072}
-  speed: 8
+  walkSpeed: 8
+  sprintSpeed: 12
   gravity: -19.62
   groundCheck: {fileID: 2117895692}
   groundDistance: 0.4
