@@ -9,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
     public float walkSpeed = 8;
     public float sprintSpeed = 9;
     public float gravity = -9.81f;
-
+    private Gizmos g; 
     public Transform groundCheck;
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
@@ -29,13 +29,13 @@ public class PlayerMovement : MonoBehaviour
         
         if (isGrounded)
         {
-            move = transform.right * x + transform.forward * z;
             if (Input.GetKey(KeyCode.LeftControl))
             {
                 velocity = move * sprintSpeed * Time.deltaTime;
             } else {
                 velocity = move * walkSpeed * Time.deltaTime;
             }
+            move = transform.right * x + transform.forward * z;
         }
         else
         {
