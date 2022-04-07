@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class weaponFire : MonoBehaviour
+public class WeaponFire : MonoBehaviour
 {
     private Rigidbody playerRb;
     private Camera fpsCam;
