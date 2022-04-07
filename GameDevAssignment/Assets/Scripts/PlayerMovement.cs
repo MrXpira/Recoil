@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     Vector3 velocity;
     Vector3 gravityVelocity;
     Vector3 move;
-    bool isGrounded;
+    public bool isGrounded;
     // Update is called once per frame
     void Update()
     {
