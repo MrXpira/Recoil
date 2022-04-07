@@ -17,6 +17,7 @@ public class WeaponFire : MonoBehaviour
     private LineRenderer shotLine;
     private float nextFire;
     public BasicEnemy enemyScript;
+    public PlayerMovement pm;
 
     void Start()
     {
@@ -24,6 +25,7 @@ public class WeaponFire : MonoBehaviour
         shotLine = GetComponent<LineRenderer>();
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
+        pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
     }
 
     void Update()
@@ -44,6 +46,7 @@ public class WeaponFire : MonoBehaviour
             {
                 shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
             }
+            pm.calculateVelocity(fpsCam.transform.forward * -recoilForce);
             //playerRb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
             //Debug.Log(fpsCam.transform.forward * -recoilForce);
         }

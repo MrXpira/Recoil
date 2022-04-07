@@ -1031,13 +1031,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoilForce: 100
+  recoilForce: 5
   damage: 1
   fireRate: 0.35
   weaponRange: 50
   hitForce: 100
   gunEnd: {fileID: 1446290022}
   enemyScript: {fileID: 0}
+  pm: {fileID: 0}
 --- !u!82 &2034878484
 AudioSource:
   m_ObjectHideFlags: 0
