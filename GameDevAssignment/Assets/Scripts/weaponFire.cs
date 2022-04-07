@@ -16,10 +16,11 @@ public class WeaponFire : MonoBehaviour
     private AudioSource gunAudio;
     private LineRenderer shotLine;
     private float nextFire;
+    public BasicEnemy enemyScript;
 
     void Start()
     {
-        playerRb = GetComponentInParent<Rigidbody>();
+        //playerRb = GetComponentInParent<Rigidbody>();
         shotLine = GetComponent<LineRenderer>();
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
@@ -35,7 +36,7 @@ public class WeaponFire : MonoBehaviour
             Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
             RaycastHit hit;
             shotLine.SetPosition(0, gunEnd.position);
-            if(Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
+            if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
             {
                 shotLine.SetPosition(1, hit.point);
             }
@@ -43,8 +44,8 @@ public class WeaponFire : MonoBehaviour
             {
                 shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
             }
-            playerRb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
-            Debug.Log(fpsCam.transform.forward * -recoilForce);
+            //playerRb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
+            //Debug.Log(fpsCam.transform.forward * -recoilForce);
         }
     }
 
