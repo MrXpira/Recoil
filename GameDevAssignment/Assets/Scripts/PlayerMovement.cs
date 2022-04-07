@@ -29,18 +29,19 @@ public class PlayerMovement : MonoBehaviour
         
         if (isGrounded)
         {
+            move = transform.right * x + transform.forward * z;
             if (Input.GetKey(KeyCode.LeftControl))
             {
-                velocity = move * sprintSpeed * Time.deltaTime;
+                velocity = move * sprintSpeed;
             } else {
-                velocity = move * walkSpeed * Time.deltaTime;
+                velocity = move * walkSpeed;
             }
-            move = transform.right * x + transform.forward * z;
+            
         }
         else
         {
             move = transform.right * x + transform.forward * z;
-            calculateVelocity(move * 4f * Time.deltaTime);
+            calculateVelocity(move * 4f);
         }
         
 
@@ -52,11 +53,13 @@ public class PlayerMovement : MonoBehaviour
     }
     public void calculateVelocity (Vector3 velocity)
     {
-        controller.Move(velocity);
+        controller.Move(velocity * Time.deltaTime);
+        
     }
     private void checkGround()
     {
-        if (isGrounded && velocity.y < 0)
+        
+        if (Physics.Raycast(transform.position, Vector3.down, controller.height / 2) && velocity.y < 0)
         {
             gravityVelocity.y = -2f;
         }
@@ -72,5 +75,11 @@ public class PlayerMovement : MonoBehaviour
     {
         gravityVelocity.y += gravity * Time.deltaTime;
         controller.Move(gravityVelocity * Time.deltaTime);
+    }
+    void OnDrawGizmos()
+    {
+        // Draws a 5 unit long red line in front of the object
+        Gizmos.color = Color.red;
+        Gizmos.DrawRay(transform.position, velocity * 50);
     }
 }
