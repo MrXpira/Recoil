@@ -15,7 +15,6 @@ public class WeaponFire : MonoBehaviour
     private AudioSource gunAudio;
     private LineRenderer shotLine;
     private float nextFire;
-    public BasicEnemy enemyScript;
     public PlayerMovement pm;
 
     void Start()
@@ -38,6 +37,11 @@ public class WeaponFire : MonoBehaviour
             if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
             {
                 shotLine.SetPosition(1, hit.point);
+                BasicEnemy health = hit.collider.GetComponent<BasicEnemy>();
+                if(health != null)
+                {
+                    health.TakeDamage(damage);
+                }
             }
             else
             {
