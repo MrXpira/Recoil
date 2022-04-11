@@ -46,7 +46,7 @@ public class WeaponFire : MonoBehaviour
             {
                 shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
             }
-            pm.calculateVelocity(fpsCam.transform.forward * -recoilForce);
+            pm.calculateVelocity(fpsCam.transform.forward * -recoilForce, true);
             //playerRb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
             //Debug.Log(fpsCam.transform.forward * -recoilForce);
         }

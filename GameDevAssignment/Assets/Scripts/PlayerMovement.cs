@@ -56,6 +56,19 @@ public class PlayerMovement : MonoBehaviour
         controller.Move(velocity * Time.deltaTime);
         
     }
+    public void calculateVelocity(Vector3 velocity, bool Impulse)
+    {
+        StartCoroutine(Force(velocity));
+    }
+    IEnumerator Force(Vector3 velocity)
+    {
+        while (!isGrounded)
+        {
+            controller.Move(velocity * Time.deltaTime);
+            yield return null;
+        }
+        
+    }
     private void checkGround()
     {
         
