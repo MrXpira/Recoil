@@ -782,15 +782,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 1166457072}
-  walkSpeed: 8
-  sprintSpeed: 12
-  gravity: -19.62
+  walkSpeed: 6
+  sprintSpeed: 7.5
+  gravity: -19
   groundCheck: {fileID: 2117895692}
   groundDistance: 0.4
   groundMask:
     serializedVersion: 2
     m_Bits: 8
-  jumpHeight: 3
+  jumpHeight: 2.5
   isGrounded: 0
 --- !u!1 &1404703993
 GameObject:
@@ -1031,14 +1031,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoilForce: 5
-  damage: 1
-  fireRate: 0.35
-  weaponRange: 50
-  hitForce: 100
-  gunEnd: {fileID: 1446290022}
-  enemyScript: {fileID: 0}
-  pm: {fileID: 0}
 --- !u!82 &2034878484
 AudioSource:
   m_ObjectHideFlags: 0
