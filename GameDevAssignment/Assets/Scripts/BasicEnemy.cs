@@ -35,7 +35,6 @@ public class BasicEnemy : MonoBehaviour
     {
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
-        //playerPos = GameObject.Find("FirstPersonPlayer").transform;
 
         if (!playerInSightRange && !playerInAttackRange)
         {
@@ -76,12 +75,10 @@ public class BasicEnemy : MonoBehaviour
     private void Attack()
     {
         agent.isStopped = true;
-        enemyToPlayer = playerPos.position - transform.position;
-        turn = Vector3.Angle(enemyToPlayer, transform.forward);
-        if ((turn > 15.0f || turn < -15.0f) && Vector3.Distance(playerPos.position, transform.position) > 4 && pm.isGrounded)
-        {
-            transform.Rotate(Vector3.up, turn);
-        }
+        Quaternion rotation = Quaternion.LookRotation(playerPos.position, Vector3.up);
+        rotation.x = 0;
+        rotation.z = 0;
+        transform.rotation = rotation;
         if (!alreadyAttacked)
         {
             Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();

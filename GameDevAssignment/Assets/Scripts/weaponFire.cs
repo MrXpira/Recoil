@@ -4,9 +4,8 @@ using UnityEngine;
 
 public class WeaponFire : MonoBehaviour
 {
-    private Rigidbody playerRb;
     private Camera fpsCam;
-    public int recoilForce = 100;
+    public int recoilForce = 5;
     public int damage = 1;
     public float fireRate = .35f;
     public float weaponRange = 50f;
@@ -21,7 +20,6 @@ public class WeaponFire : MonoBehaviour
 
     void Start()
     {
-        //playerRb = GetComponentInParent<Rigidbody>();
         shotLine = GetComponent<LineRenderer>();
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
@@ -30,7 +28,6 @@ public class WeaponFire : MonoBehaviour
 
     void Update()
     {
-        //Debug.Log(fpsCam.transform.forward);
         if (Input.GetButtonDown("Fire1") && Time.time > nextFire)
         {
             nextFire = Time.time + fireRate;
@@ -47,8 +44,6 @@ public class WeaponFire : MonoBehaviour
                 shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
             }
             pm.calculateVelocity(fpsCam.transform.forward * -recoilForce, true);
-            //playerRb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
-            //Debug.Log(fpsCam.transform.forward * -recoilForce);
         }
     }
 
