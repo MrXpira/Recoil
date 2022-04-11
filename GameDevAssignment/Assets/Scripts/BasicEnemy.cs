@@ -79,7 +79,6 @@ public class BasicEnemy : MonoBehaviour
         enemyToPlayer = playerPos.position - transform.position;
         turn = Vector3.Angle(enemyToPlayer, transform.forward);
         if ((turn > 15.0f || turn < -15.0f) && Vector3.Distance(playerPos.position, transform.position) > 4 && pm.isGrounded)
-        //WHEN  CARSON GETS BACK TELL HIM ABOUT THE PM VARIABLE AND ISGROUNDED BEING PUBLIC
         {
             transform.Rotate(Vector3.up, turn);
         }
