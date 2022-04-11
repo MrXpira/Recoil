@@ -10,7 +10,6 @@ public class PlayerMovement : MonoBehaviour
     public float sprintSpeed = 9;
     public float gravity = -9.81f;
     private Gizmos g; 
-    public Transform groundCheck;
     public float groundDistance = 0.4f;
     public LayerMask groundMask;
     public float jumpHeight = 5f;
@@ -21,9 +20,7 @@ public class PlayerMovement : MonoBehaviour
     public bool isGrounded;
     // Update is called once per frame
     void Update()
-    {
-        Debug.Log(move);
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
+    {        
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
         
@@ -43,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
             move = transform.right * x + transform.forward * z;
             calculateVelocity(move * 4f);
         }
-        
+        Debug.Log(controller.velocity);
 
         calculateVelocity(velocity);
 
@@ -62,20 +59,24 @@ public class PlayerMovement : MonoBehaviour
     }
     IEnumerator Force(Vector3 velocity)
     {
-        while (!isGrounded)
+        while (!isGrounded) // Get velocity here and stop when it gets to that velocity
         {
             controller.Move(velocity * Time.deltaTime);
             yield return null;
         }
-        
     }
-    private void checkGround()
+    private bool checkGround()
     {
-        
-        if (Physics.Raycast(transform.position, Vector3.down, controller.height / 2) && velocity.y < 0)
+        Debug.DrawRay(transform.position, Vector3.down);
+        if (Physics.Raycast(transform.position, Vector3.down,  controller.height / 2 + .1f)) //  && velocity.y < 0
         {
+            isGrounded = true;
             gravityVelocity.y = -2f;
+        } else
+        {
+            isGrounded = false;
         }
+        return isGrounded;
     }
     private void checkJump()
     {
@@ -91,8 +92,9 @@ public class PlayerMovement : MonoBehaviour
     }
     void OnDrawGizmos()
     {
-        // Draws a 5 unit long red line in front of the object
         Gizmos.color = Color.red;
         Gizmos.DrawRay(transform.position, velocity * 50);
+        Gizmos.DrawLine(transform.position, transform.position * (controller.height / 2));
+        
     }
 }

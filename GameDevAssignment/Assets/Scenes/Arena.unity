@@ -719,12 +719,11 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1166457071}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 4, z: -6}
+  m_LocalPosition: {x: 0, y: 4.06, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 666071493}
   - {fileID: 1404703994}
-  - {fileID: 2117895692}
   m_Father: {fileID: 0}
   m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -741,10 +740,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   controller: {fileID: 1166457072}
-  walkSpeed: 8
-  sprintSpeed: 12
-  gravity: -19.62
-  groundCheck: {fileID: 2117895692}
+  walkSpeed: 6
+  sprintSpeed: 7.5
+  gravity: -10
   groundDistance: 0.4
   groundMask:
     serializedVersion: 2
