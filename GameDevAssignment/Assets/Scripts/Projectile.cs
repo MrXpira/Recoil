@@ -6,18 +6,30 @@ public class Projectile : MonoBehaviour
 {
     private Vector3 startPos;
     public float despawnDistance;
-    // Start is called before the first frame update
+    public int damage = 10;
+    public PlayerHealth player;
+    private bool alreadyHit = false;
+
     void Start()
     {
         startPos = transform.position;
+        player = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerHealth>();
     }
 
-    // Update is called once per frame
     void Update()
     {
         if(Mathf.Abs(Vector3.Distance(startPos, transform.position)) > despawnDistance)
         {
             Destroy(gameObject);
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.gameObject.tag == "Player" && !alreadyHit)
+        {
+            Destroy(gameObject);
+            player.damagePlayer(damage);
         }
     }
 }

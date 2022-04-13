@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     Vector3 gravityVelocity;
     Vector3 move;
     public bool isGrounded;
-    // Update is called once per frame
+
     void Update()
     {        
         float x = Input.GetAxis("Horizontal");
@@ -59,11 +59,17 @@ public class PlayerMovement : MonoBehaviour
     }
     IEnumerator Force(Vector3 velocity)
     {
+        
         while (!isGrounded) // Get velocity here and stop when it gets to that velocity
         {
             controller.Move(velocity * Time.deltaTime);
             yield return null;
         }
+        
+        /*
+        controller.Move(velocity * Time.deltaTime);
+        yield return null;
+        */
     }
     private bool checkGround()
     {

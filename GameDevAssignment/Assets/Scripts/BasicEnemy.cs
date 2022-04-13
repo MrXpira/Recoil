@@ -76,9 +76,10 @@ public class BasicEnemy : MonoBehaviour
     {
         agent.isStopped = true;
         Quaternion rotation = Quaternion.LookRotation(playerPos.position, Vector3.up);
-        rotation.x = 0;
-        rotation.z = 0;
-        transform.rotation = rotation;
+        //rotation.x = 0;
+        //rotation.z = 0;
+        //rotation.w = 0;
+        transform.rotation = new Quaternion(transform.rotation.x, rotation.y, transform.rotation.z, transform.rotation.w);
         if (!alreadyAttacked)
         {
             Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();
