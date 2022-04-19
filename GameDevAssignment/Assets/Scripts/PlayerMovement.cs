@@ -15,15 +15,16 @@ public class PlayerMovement : MonoBehaviour
     public float jumpHeight = 5f;
 
     Vector3 velocity;
-    Vector3 gravityVelocity;
     Vector3 move;
     public bool isGrounded;
 
     void Update()
-    {        
+    {
+        calculateGravity();
         float x = Input.GetAxis("Horizontal");
         float z = Input.GetAxis("Vertical");
         
+        float yVelocity = velocity.y;
         if (isGrounded)
         {
             move = transform.right * x + transform.forward * z;
@@ -33,25 +34,25 @@ public class PlayerMovement : MonoBehaviour
             } else {
                 velocity = move * walkSpeed;
             }
-            
         }
         else
         {
-            move = transform.right * x + transform.forward * z;
-            calculateVelocity(move * 4f);
+            //move = transform.right * x + transform.forward * z;
+            //calculateVelocity(move * 4f);
         }
-        Debug.Log(controller.velocity);
+        velocity.y = yVelocity;
+        Debug.Log(velocity);
 
-        calculateVelocity(velocity);
+        
 
         checkGround();
         checkJump();
-        calculateGravity();
+        calculateVelocity(velocity);
+
     }
     public void calculateVelocity (Vector3 velocity)
     {
         controller.Move(velocity * Time.deltaTime);
-        
     }
     public void calculateVelocity(Vector3 velocity, bool Impulse)
     {
@@ -59,25 +60,23 @@ public class PlayerMovement : MonoBehaviour
     }
     IEnumerator Force(Vector3 velocity)
     {
-        
         while (!isGrounded) // Get velocity here and stop when it gets to that velocity
         {
-            controller.Move(velocity * Time.deltaTime);
+            calculateVelocity(velocity);
+
+            this.velocity += velocity*Time.deltaTime; 
+
             yield return null;
         }
-        
-        /*
-        controller.Move(velocity * Time.deltaTime);
-        yield return null;
-        */
+       
     }
     private bool checkGround()
     {
         Debug.DrawRay(transform.position, Vector3.down);
-        if (Physics.Raycast(transform.position, Vector3.down,  controller.height / 2 + .1f)) //  && velocity.y < 0
+        if (Physics.Raycast(transform.position, Vector3.down,  controller.height / 2 + .4f)) 
         {
             isGrounded = true;
-            gravityVelocity.y = -2f;
+            velocity.y = 0f;
         } else
         {
             isGrounded = false;
@@ -88,13 +87,13 @@ public class PlayerMovement : MonoBehaviour
     {
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
-            gravityVelocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            
         }
     }
     private void calculateGravity()
     {
-        gravityVelocity.y += gravity * Time.deltaTime;
-        controller.Move(gravityVelocity * Time.deltaTime);
+        velocity.y += gravity * Time.deltaTime; 
     }
     void OnDrawGizmos()
     {
