@@ -35,6 +35,8 @@ public class BasicEnemy : MonoBehaviour
     {
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
+        playerPos = GameObject.Find("FirstPersonPlayer").transform;
+        //Debug.Log(playerPos);
 
         if (!playerInSightRange && !playerInAttackRange)
         {
@@ -75,11 +77,32 @@ public class BasicEnemy : MonoBehaviour
     private void Attack()
     {
         agent.isStopped = true;
-        Quaternion rotation = Quaternion.LookRotation(playerPos.position, Vector3.up);
-        //rotation.x = 0;
-        //rotation.z = 0;
-        //rotation.w = 0;
-        transform.rotation = new Quaternion(transform.rotation.x, rotation.y, transform.rotation.z, transform.rotation.w);
+
+        Vector3 enemyPos = new Vector3(transform.position.x, playerPos.position.y, transform.position.z);
+        Quaternion rotation = Quaternion.LookRotation(enemyPos, playerPos.position);
+        Vector3 lookea = rotation.eulerAngles;
+        Vector3 enemyea = transform.rotation.eulerAngles;
+        Debug.Log(rotation.y);
+        Quaternion quat = new Quaternion();
+        quat.eulerAngles = new Vector3(enemyea.x, lookea.y, enemyea.z);
+        transform.rotation = quat;
+        //transform.rotation = new Quaternion(transform.rotation.x, rotation.y, transform.rotation.z, transform.rotation.w);
+        //transform.rotation = rotation;
+
+        /*
+        enemyToPlayer = playerPos.position - transform.position;
+        turn = Vector3.Angle(enemyToPlayer, transform.forward);
+        Debug.Log(turn);
+        if ((turn > 20.0f || turn < -20.0f) && Vector3.Distance(playerPos.position, transform.position) > 4 && pm.isGrounded)
+        {
+            transform.Rotate(Vector3.up, turn);
+        }
+        else if ((turn > 50.0f || turn < -50.0f) && Vector3.Distance(playerPos.position, transform.position) <= 4 && pm.isGrounded)
+        {
+            transform.Rotate(Vector3.up, turn);
+        }
+        */
+
         if (!alreadyAttacked)
         {
             Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();

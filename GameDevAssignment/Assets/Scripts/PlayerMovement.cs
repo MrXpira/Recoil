@@ -40,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
             move = transform.right * x + transform.forward * z;
             calculateVelocity(move * 4f);
         }
-        Debug.Log(controller.velocity);
+        //Debug.Log(controller.velocity);
 
         calculateVelocity(velocity);
 
