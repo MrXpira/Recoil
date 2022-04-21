@@ -78,30 +78,10 @@ public class BasicEnemy : MonoBehaviour
     {
         agent.isStopped = true;
 
-        Vector3 enemyPos = new Vector3(transform.position.x, playerPos.position.y, transform.position.z);
-        Quaternion rotation = Quaternion.LookRotation(enemyPos, playerPos.position);
-        Vector3 lookea = rotation.eulerAngles;
-        Vector3 enemyea = transform.rotation.eulerAngles;
-        Debug.Log(rotation.y);
-        Quaternion quat = new Quaternion();
-        quat.eulerAngles = new Vector3(enemyea.x, lookea.y, enemyea.z);
-        transform.rotation = quat;
-        //transform.rotation = new Quaternion(transform.rotation.x, rotation.y, transform.rotation.z, transform.rotation.w);
-        //transform.rotation = rotation;
-
-        /*
-        enemyToPlayer = playerPos.position - transform.position;
-        turn = Vector3.Angle(enemyToPlayer, transform.forward);
-        Debug.Log(turn);
-        if ((turn > 20.0f || turn < -20.0f) && Vector3.Distance(playerPos.position, transform.position) > 4 && pm.isGrounded)
-        {
-            transform.Rotate(Vector3.up, turn);
-        }
-        else if ((turn > 50.0f || turn < -50.0f) && Vector3.Distance(playerPos.position, transform.position) <= 4 && pm.isGrounded)
-        {
-            transform.Rotate(Vector3.up, turn);
-        }
-        */
+        Vector3 playerVector = new Vector3(playerPos.position.x, transform.position.y, playerPos.position.z);
+        Vector3 targetVector = playerVector - transform.position;
+        Quaternion rotation = Quaternion.LookRotation(targetVector, Vector3.up);
+        transform.rotation = rotation;
 
         if (!alreadyAttacked)
         {
