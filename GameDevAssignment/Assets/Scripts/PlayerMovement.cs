@@ -37,8 +37,8 @@ public class PlayerMovement : MonoBehaviour
         }
         else
         {
-            //move = transform.right * x + transform.forward * z;
-            //calculateVelocity(move * 4f);
+            move = transform.right * x + transform.forward * z;
+            //moveCharacter(move * 4f);
         }
         velocity.y = yVelocity;
         Debug.Log(velocity);
@@ -47,10 +47,10 @@ public class PlayerMovement : MonoBehaviour
 
         checkGround();
         checkJump();
-        calculateVelocity(velocity);
+        moveCharacter(velocity);
 
     }
-    public void calculateVelocity (Vector3 velocity)
+    public void moveCharacter (Vector3 velocity)
     {
         controller.Move(velocity * Time.deltaTime);
     }
@@ -58,13 +58,16 @@ public class PlayerMovement : MonoBehaviour
     {
         StartCoroutine(Force(velocity));
     }
-    IEnumerator Force(Vector3 velocity)
+    IEnumerator Force(Vector3 force)
     {
-        while (!isGrounded) // Get velocity here and stop when it gets to that velocity
+        float totalForceAdded = 0;
+        while (totalForceAdded <= force.magnitude) // Get velocity here and stop when it gets to that velocity
         {
-            calculateVelocity(velocity);
+            moveCharacter(force);
+            Debug.Log(totalForceAdded);
+            totalForceAdded += force.magnitude * Time.deltaTime;
+            velocity += force * Time.deltaTime;
 
-            this.velocity += velocity*Time.deltaTime; 
 
             yield return null;
         }
