@@ -16,6 +16,7 @@ public class WeaponFire : MonoBehaviour
     private LineRenderer shotLine;
     private float nextFire;
     public PlayerMovement pm;
+    public State activeWeapon;
 
     void Start()
     {
@@ -23,10 +24,12 @@ public class WeaponFire : MonoBehaviour
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
         pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
+        activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
     }
 
     void Update()
     {
+
         if (Input.GetButtonDown("Fire1") && Time.time > nextFire)
         {
             nextFire = Time.time + fireRate;
@@ -38,7 +41,7 @@ public class WeaponFire : MonoBehaviour
             {
                 shotLine.SetPosition(1, hit.point);
                 BasicEnemy health = hit.collider.GetComponent<BasicEnemy>();
-                if(health != null)
+                if (health != null)
                 {
                     health.TakeDamage(damage);
                 }
@@ -58,4 +61,16 @@ public class WeaponFire : MonoBehaviour
         yield return shotDuration;
         shotLine.enabled = false;
     }
+
+    public enum State{
+        ACTIVEWEAPON_SCRAPPER,
+        ACTIVEWEAPON_STANDARDISSUE,
+        ACTIVEWEAPON_OLDRIFLE
+    };
+
+    private void showCurrentWeapon()
+    {
+
+    }
 }
+
