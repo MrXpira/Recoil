@@ -24,7 +24,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3172076166945634725}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.07480085, y: 4.2500167, z: 10.5113}
+  m_LocalPosition: {x: 0.07480085, y: 4.2500167, z: 10.44}
   m_LocalScale: {x: 50, y: 50, z: 50}
   m_Children: []
   m_Father: {fileID: 3172076167250316594}
@@ -138,9 +138,9 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3172076167250809106}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0.431, y: -0.504, z: 0.836}
-  m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
+  m_LocalScale: {x: 0.04, y: 0.04, z: 0.04}
   m_Children:
   - {fileID: 3172076167250316592}
   - {fileID: 3172076166945634726}
@@ -354,12 +354,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   recoilForce: 5
-  damage: 1
-  fireRate: 0.35
+  damage: 3
+  fireRate: 0.6
   weaponRange: 50
   hitForce: 100
   gunEnd: {fileID: 3172076166945634726}
+  theScrapper: {fileID: 3172076167250809106}
+  standardIssue: {fileID: 0}
+  oldRifle: {fileID: 0}
   pm: {fileID: 0}
+  activeWeapon: 0
 --- !u!114 &3172076166290576342
 MonoBehaviour:
   m_ObjectHideFlags: 0

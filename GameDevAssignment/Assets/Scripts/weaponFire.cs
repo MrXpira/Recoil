@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class WeaponFire : MonoBehaviour
+public class weaponFire : MonoBehaviour
 {
     private Camera fpsCam;
     public int recoilForce = 5;
@@ -11,6 +11,9 @@ public class WeaponFire : MonoBehaviour
     public float weaponRange = 50f;
     public float hitForce = 100f;
     public Transform gunEnd;
+    public GameObject theScrapper;
+    public GameObject standardIssue;
+    public GameObject oldRifle;
     private WaitForSeconds shotDuration = new WaitForSeconds(0.1f);
     private AudioSource gunAudio;
     private LineRenderer shotLine;
@@ -29,8 +32,22 @@ public class WeaponFire : MonoBehaviour
 
     void Update()
     {
-
-        if (Input.GetButtonDown("Fire1") && Time.time > nextFire)
+        if (Input.GetKeyDown("1"))
+        {
+            activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
+            showCurrentWeapon();
+        }
+        else if (Input.GetKeyDown("2"))
+        {
+            activeWeapon = State.ACTIVEWEAPON_STANDARDISSUE;
+            showCurrentWeapon();
+        }
+        else if (Input.GetKeyDown("3"))
+        {
+            activeWeapon = State.ACTIVEWEAPON_OLDRIFLE;
+            showCurrentWeapon();
+        }
+        if (Input.GetButton("Fire1") && Time.time > nextFire)
         {
             nextFire = Time.time + fireRate;
             StartCoroutine(ShotEffect());
@@ -70,7 +87,24 @@ public class WeaponFire : MonoBehaviour
 
     private void showCurrentWeapon()
     {
-
+        if(activeWeapon == State.ACTIVEWEAPON_SCRAPPER)
+        {
+            theScrapper.SetActive(true);
+            standardIssue.SetActive(false);
+            oldRifle.SetActive(false);
+        }
+        if (activeWeapon == State.ACTIVEWEAPON_STANDARDISSUE)
+        {
+            theScrapper.SetActive(false);
+            standardIssue.SetActive(true);
+            oldRifle.SetActive(false);
+        }
+        if (activeWeapon == State.ACTIVEWEAPON_OLDRIFLE)
+        {
+            theScrapper.SetActive(false);
+            standardIssue.SetActive(false);
+            oldRifle.SetActive(true);
+        }
     }
 }
 
