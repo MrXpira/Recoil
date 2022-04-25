@@ -1157,6 +1157,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 666071493}
     m_Modifications:
     - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
+      propertyPath: recoilForce
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: theScrapper
       value: 
       objectReference: {fileID: 1415949656}
