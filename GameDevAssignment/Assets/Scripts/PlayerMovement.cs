@@ -62,6 +62,8 @@ public class PlayerMovement : MonoBehaviour
     {
         float totalForceAdded = 0;
         velocity.y += force.y;
+        velocity.x += force.x;
+        velocity.z += force.z;
         while (totalForceAdded <= force.magnitude) // Get velocity here and stop when it gets to that velocity
         {
             moveCharacter(force);
@@ -92,12 +94,12 @@ public class PlayerMovement : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
-            
         }
     }
     private void calculateGravity()
     {
         velocity.y += gravity * Time.deltaTime; 
+        //moveCharacter(new Vector3(0, gravity * Time.deltaTime, 0));
     }
     void OnDrawGizmos()
     {
