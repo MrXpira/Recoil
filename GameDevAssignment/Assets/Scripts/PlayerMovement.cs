@@ -61,12 +61,13 @@ public class PlayerMovement : MonoBehaviour
     IEnumerator Force(Vector3 force)
     {
         float totalForceAdded = 0;
+        velocity.y += force.y;
         while (totalForceAdded <= force.magnitude) // Get velocity here and stop when it gets to that velocity
         {
             moveCharacter(force);
-            Debug.Log(totalForceAdded);
+            //Debug.Log(totalForceAdded);
             totalForceAdded += force.magnitude * Time.deltaTime;
-            velocity += force * Time.deltaTime;
+            
 
 
             yield return null;
