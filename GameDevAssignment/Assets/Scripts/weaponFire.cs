@@ -32,6 +32,7 @@ public class weaponFire : MonoBehaviour
 
     void Update()
     {
+        //amogus
         if (Input.GetKeyDown("1"))
         {
             activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
