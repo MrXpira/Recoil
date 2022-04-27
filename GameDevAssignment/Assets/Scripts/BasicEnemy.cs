@@ -6,7 +6,7 @@ using UnityEngine.AI;
 public class BasicEnemy : MonoBehaviour
 {
     public int health;
-    public PlayerMovement pm;
+    //public PlayerMovement pm;
     public NavMeshAgent agent;
     public Transform playerPos;
     public GameObject projectile;
@@ -28,7 +28,7 @@ public class BasicEnemy : MonoBehaviour
     {
         playerPos = GameObject.Find("FirstPersonPlayer").transform;
         agent = GetComponent<NavMeshAgent>();
-        pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
+        //pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
     }
 
     void Update()

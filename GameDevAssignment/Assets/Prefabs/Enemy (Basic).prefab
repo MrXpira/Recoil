@@ -1139,8 +1139,8 @@ MonoBehaviour:
   walkPoint: {x: 0, y: 0, z: 0}
   walkPointRange: 25
   attackDelay: 2
-  sightRange: 15
-  attackRange: 7
+  sightRange: 50
+  attackRange: 25
   playerInSightRange: 0
   playerInAttackRange: 0
 --- !u!195 &5590237931620377251
@@ -1157,7 +1157,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 0
+  m_StoppingDistance: 1
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
