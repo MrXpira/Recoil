@@ -15,7 +15,7 @@ public class WeaponFire : MonoBehaviour
     private AudioSource gunAudio;
     private LineRenderer shotLine;
     private float nextFire;
-    public PlayerMovement pm;
+    public Rigidbody rb;
     public State activeWeapon;
 
     void Start()
@@ -23,7 +23,7 @@ public class WeaponFire : MonoBehaviour
         shotLine = GetComponent<LineRenderer>();
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
-        pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
+        rb = GameObject.Find("FirstPersonController").GetComponent<Rigidbody>();
         activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
     }
 
@@ -50,7 +50,7 @@ public class WeaponFire : MonoBehaviour
             {
                 shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
             }
-            pm.calculateVelocity(fpsCam.transform.forward * -recoilForce, true);
+            rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
         }
     }
 
