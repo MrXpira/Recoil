@@ -26,7 +26,7 @@ public class BasicEnemy : MonoBehaviour
 
     void Start()
     {
-        playerPos = GameObject.Find("FirstPersonPlayer").transform;
+        playerPos = GameObject.Find("FirstPersonController").transform;
         agent = GetComponent<NavMeshAgent>();
         //pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
     }
@@ -35,7 +35,7 @@ public class BasicEnemy : MonoBehaviour
     {
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
-        playerPos = GameObject.Find("FirstPersonPlayer").transform;
+        playerPos = GameObject.Find("FirstPersonController").transform;
         //Debug.Log(playerPos);
 
         if (!playerInSightRange && !playerInAttackRange)

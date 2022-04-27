@@ -13,7 +13,7 @@ public class Projectile : MonoBehaviour
     void Start()
     {
         startPos = transform.position;
-        player = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerHealth>();
+        player = GameObject.Find("FirstPersonController").GetComponent<PlayerHealth>();
     }
 
     void Update()
@@ -28,8 +28,11 @@ public class Projectile : MonoBehaviour
     {
         if (other.gameObject.tag == "Player" && !alreadyHit)
         {
-            Destroy(gameObject);
             player.damagePlayer(damage);
+        }
+        if (other.gameObject.tag != "Enemy")
+        {
+            Destroy(gameObject);
         }
     }
 }
