@@ -11,9 +11,7 @@ public class weaponFire : MonoBehaviour
     public float weaponRange = 50f;
     public float hitForce = 100f;
     public Transform gunEnd;
-    public GameObject theScrapper;
-    public GameObject standardIssue;
-    public GameObject oldRifle;
+    public GameObject[] weapons;
     private WaitForSeconds shotDuration = new WaitForSeconds(0.1f);
     private AudioSource gunAudio;
     private LineRenderer shotLine;
@@ -99,21 +97,21 @@ public class weaponFire : MonoBehaviour
     {
         if(activeWeapon == State.ACTIVEWEAPON_SCRAPPER)
         {
-            theScrapper.SetActive(true);
-            standardIssue.SetActive(false);
-            oldRifle.SetActive(false);
+            weapons[0].SetActive(true);
+            weapons[1].SetActive(false);
+            weapons[2].SetActive(false);
         }
         if (activeWeapon == State.ACTIVEWEAPON_STANDARDISSUE)
         {
-            theScrapper.SetActive(false);
-            standardIssue.SetActive(true);
-            oldRifle.SetActive(false);
+            weapons[0].SetActive(false);
+            weapons[1].SetActive(true);
+            weapons[2].SetActive(false);
         }
         if (activeWeapon == State.ACTIVEWEAPON_OLDRIFLE)
         {
-            theScrapper.SetActive(false);
-            standardIssue.SetActive(false);
-            oldRifle.SetActive(true);
+            weapons[0].SetActive(false);
+            weapons[1].SetActive(false);
+            weapons[2].SetActive(true);
         }
     }
 }
