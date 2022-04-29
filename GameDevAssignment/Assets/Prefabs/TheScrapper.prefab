@@ -262,7 +262,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 2100000, guid: 3f9faeb915722614ea2d64933fcb9f6a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -353,7 +353,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoilForce: 5
+  recoilForce: 10
   damage: 3
   fireRate: 0.6
   weaponRange: 50
