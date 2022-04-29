@@ -62,6 +62,9 @@ public class FirstPersonController : MonoBehaviour
     // Internal Variables
     private bool isWalking = false;
 
+    // Gravity Force
+    private float gravity = 10;
+
     #region Sprint
 
     public bool enableSprint = true;
@@ -158,6 +161,8 @@ public class FirstPersonController : MonoBehaviour
 
     void Start()
     {
+        rb.useGravity = false;
+        
         if (lockCursor)
         {
             Cursor.lockState = CursorLockMode.Locked;
@@ -206,6 +211,7 @@ public class FirstPersonController : MonoBehaviour
     }
 
     float camRotation;
+
 
     private void Update()
     {
@@ -375,12 +381,14 @@ public class FirstPersonController : MonoBehaviour
     {
         #region Movement
 
+        rb.AddForce(new Vector3(0, -1.0f, 0) * rb.mass * gravity);
+
         if (playerCanMove)
         {
             // Calculate how fast we should be moving
             Vector3 targetVelocity = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
 
-            // Checks if player is walking and _isGrounded
+            // Checks if player is walking and is Grounded
             // Will allow head bob
             if (targetVelocity.x != 0 || targetVelocity.z != 0 && _isGrounded)
             {
