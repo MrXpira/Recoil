@@ -359,10 +359,11 @@ MonoBehaviour:
   weaponRange: 50
   hitForce: 100
   gunEnd: {fileID: 3172076166945634726}
-  theScrapper: {fileID: 3172076167250809106}
-  standardIssue: {fileID: 0}
-  oldRifle: {fileID: 0}
-  pm: {fileID: 0}
+  weapons:
+  - {fileID: 3172076167250809106}
+  - {fileID: 0}
+  - {fileID: 0}
+  rb: {fileID: 0}
   activeWeapon: 0
 --- !u!114 &3172076166290576342
 MonoBehaviour:
