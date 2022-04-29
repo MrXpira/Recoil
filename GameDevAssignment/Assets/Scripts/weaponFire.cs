@@ -11,13 +11,11 @@ public class weaponFire : MonoBehaviour
     public float weaponRange = 50f;
     public float hitForce = 100f;
     public Transform gunEnd;
-    public GameObject[] weapons;
     private WaitForSeconds shotDuration = new WaitForSeconds(0.1f);
     private AudioSource gunAudio;
     private LineRenderer shotLine;
     private float nextFire;
     public Rigidbody rb;
-    public State activeWeapon;
     private GameObject player;
 
     void Start()
@@ -27,28 +25,10 @@ public class weaponFire : MonoBehaviour
         gunAudio = GetComponent<AudioSource>();
         rb = GameObject.Find("FirstPersonController").GetComponent<Rigidbody>();
         player = GameObject.Find("FirstPersonController");
-        
-        activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
     }
 
     void Update()
     {
-        //amogus
-        if (Input.GetKeyDown("1"))
-        {
-            activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
-            showCurrentWeapon();
-        }
-        else if (Input.GetKeyDown("2"))
-        {
-            activeWeapon = State.ACTIVEWEAPON_STANDARDISSUE;
-            showCurrentWeapon();
-        }
-        else if (Input.GetKeyDown("3"))
-        {
-            activeWeapon = State.ACTIVEWEAPON_OLDRIFLE;
-            showCurrentWeapon();
-        }
         if (Input.GetButton("Fire1") && Time.time > nextFire)
         {
             nextFire = Time.time + fireRate;
@@ -85,34 +65,6 @@ public class weaponFire : MonoBehaviour
         shotLine.enabled = true;
         yield return shotDuration;
         shotLine.enabled = false;
-    }
-
-    public enum State{
-        ACTIVEWEAPON_SCRAPPER,
-        ACTIVEWEAPON_STANDARDISSUE,
-        ACTIVEWEAPON_OLDRIFLE
-    };
-
-    private void showCurrentWeapon()
-    {
-        if(activeWeapon == State.ACTIVEWEAPON_SCRAPPER)
-        {
-            weapons[0].SetActive(true);
-            weapons[1].SetActive(false);
-            weapons[2].SetActive(false);
-        }
-        if (activeWeapon == State.ACTIVEWEAPON_STANDARDISSUE)
-        {
-            weapons[0].SetActive(false);
-            weapons[1].SetActive(true);
-            weapons[2].SetActive(false);
-        }
-        if (activeWeapon == State.ACTIVEWEAPON_OLDRIFLE)
-        {
-            weapons[0].SetActive(false);
-            weapons[1].SetActive(false);
-            weapons[2].SetActive(true);
-        }
     }
 }
 
