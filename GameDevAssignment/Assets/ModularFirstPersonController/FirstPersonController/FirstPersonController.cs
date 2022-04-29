@@ -99,8 +99,15 @@ public class FirstPersonController : MonoBehaviour
     public float jumpPower = 10f;
 
     // Internal Variables
-    private bool isGrounded = false;
+    private bool _isGrounded = false;
 
+    public bool IsGrounded
+    {
+        get
+        {
+            return _isGrounded;
+        }
+    }
     #endregion
 
     #region Crouch
@@ -373,9 +380,9 @@ public class FirstPersonController : MonoBehaviour
             // Calculate how fast we should be moving
             Vector3 targetVelocity = new Vector3(Input.GetAxis("Horizontal"), 0, Input.GetAxis("Vertical"));
 
-            // Checks if player is walking and isGrounded
+            // Checks if player is walking and _isGrounded
             // Will allow head bob
-            if (targetVelocity.x != 0 || targetVelocity.z != 0 && isGrounded)
+            if (targetVelocity.x != 0 || targetVelocity.z != 0 && _isGrounded)
             {
                 isWalking = true;
             }
@@ -384,7 +391,7 @@ public class FirstPersonController : MonoBehaviour
                 isWalking = false;
             }
             // All movement calculations while sprint is active
-            if (enableSprint && Input.GetKey(sprintKey) && sprintRemaining > 0f && !isSprintCooldown && isGrounded)
+            if (enableSprint && Input.GetKey(sprintKey) && sprintRemaining > 0f && !isSprintCooldown && _isGrounded)
             {
                 targetVelocity = transform.TransformDirection(targetVelocity) * sprintSpeed;
 
@@ -422,7 +429,7 @@ public class FirstPersonController : MonoBehaviour
                 targetVelocity = transform.TransformDirection(targetVelocity) * walkSpeed;
                 Vector3 velocityChange = moveToTargetVelocity(targetVelocity);
 
-                if (isGrounded)
+                if (_isGrounded)
                 {
                     rb.AddForce(velocityChange, ForceMode.VelocityChange);
                 }
@@ -443,7 +450,7 @@ public class FirstPersonController : MonoBehaviour
         return velocityChange;
     }
 
-    // Sets isGrounded based on a raycast sent straigth down from the player object
+    // Sets _isGrounded based on a raycast sent straigth down from the player object
     private void CheckGround()
     {
         Vector3 origin = new Vector3(transform.position.x, transform.position.y - (transform.localScale.y * .5f), transform.position.z);
@@ -453,21 +460,21 @@ public class FirstPersonController : MonoBehaviour
         if (Physics.Raycast(origin, direction, out RaycastHit hit, distance))
         {
             Debug.DrawRay(origin, direction * distance, Color.red);
-            isGrounded = true;
+            _isGrounded = true;
         }
         else
         {
-            isGrounded = false;
+            _isGrounded = false;
         }
     }
 
     private void Jump()
     {
         // Adds force to the player rigidbody to jump
-        if (isGrounded)
+        if (_isGrounded)
         {
             rb.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
-            isGrounded = false;
+            _isGrounded = false;
         }
 
         // When crouched and using toggle system, will uncrouch for a jump

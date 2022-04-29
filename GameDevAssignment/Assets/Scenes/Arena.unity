@@ -1415,6 +1415,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (Basic) (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5590237930350381899, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5590237930350483305, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
       propertyPath: m_RootOrder
       value: 1
@@ -1461,6 +1465,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
+--- !u!1 &1775985638 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4459864851310106424, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
+  m_PrefabInstance: {fileID: 276133846}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2009600187
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1471,6 +1480,10 @@ PrefabInstance:
     - target: {fileID: 5590237930350381899, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
       propertyPath: m_Name
       value: Enemy (Basic) (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5590237930350381899, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5590237930350483305, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
       propertyPath: m_RootOrder
@@ -1533,6 +1546,10 @@ PrefabInstance:
       propertyPath: theScrapper
       value: 
       objectReference: {fileID: 1415949656}
+    - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1775985638}
     - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: standardIssue
       value: 
@@ -1608,6 +1625,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1411402713}
     - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1775985638}
+    - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
       propertyPath: standardIssue
       value: 
       objectReference: {fileID: 1358426424772627951}
@@ -1672,6 +1693,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy (Basic)
       objectReference: {fileID: 0}
+    - target: {fileID: 5590237930350381899, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5590237930350483305, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -1733,6 +1758,10 @@ PrefabInstance:
       propertyPath: theScrapper
       value: 
       objectReference: {fileID: 1415949656}
+    - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: playerCamera
+      value: 
+      objectReference: {fileID: 1775985638}
     - target: {fileID: 5225196356778394838, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: m_Name
       value: StandardIssue

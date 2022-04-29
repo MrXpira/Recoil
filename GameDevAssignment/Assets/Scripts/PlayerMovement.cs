@@ -16,7 +16,7 @@ public class PlayerMovement : MonoBehaviour
 
     Vector3 velocity;
     Vector3 move;
-    public bool isGrounded;
+    public bool _isGrounded;
 
     void Update()
     {
@@ -25,7 +25,7 @@ public class PlayerMovement : MonoBehaviour
         float z = Input.GetAxis("Vertical");
         
         float yVelocity = velocity.y;
-        if (isGrounded)
+        if (_isGrounded)
         {
             move = transform.right * x + transform.forward * z;
             if (Input.GetKey(KeyCode.LeftControl))
@@ -79,17 +79,17 @@ public class PlayerMovement : MonoBehaviour
         Debug.DrawRay(transform.position, Vector3.down);
         if (Physics.Raycast(transform.position, Vector3.down,  controller.height / 2 + .4f)) 
         {
-            isGrounded = true;
+            _isGrounded = true;
             velocity.y = 0f;
         } else
         {
-            isGrounded = false;
+            _isGrounded = false;
         }
-        return isGrounded;
+        return _isGrounded;
     }
     private void checkJump()
     {
-        if (Input.GetButtonDown("Jump") && isGrounded)
+        if (Input.GetButtonDown("Jump") && _isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
             

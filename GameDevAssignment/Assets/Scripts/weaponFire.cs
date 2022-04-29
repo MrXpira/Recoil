@@ -20,6 +20,7 @@ public class weaponFire : MonoBehaviour
     private float nextFire;
     public Rigidbody rb;
     public State activeWeapon;
+    private GameObject player;
 
     void Start()
     {
@@ -27,6 +28,8 @@ public class weaponFire : MonoBehaviour
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
         rb = GameObject.Find("FirstPersonController").GetComponent<Rigidbody>();
+        player = GameObject.Find("FirstPersonController");
+        
         activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
     }
 
@@ -68,7 +71,13 @@ public class weaponFire : MonoBehaviour
             {
                 shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
             }
-            rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
+
+            if (!player.GetComponent<FirstPersonController>().IsGrounded || Camera.main.transform.rotation.eulerAngles.x >= 20)
+            {
+                rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
+                
+            }
+                
         }
     }
 
