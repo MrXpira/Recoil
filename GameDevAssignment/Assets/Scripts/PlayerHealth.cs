@@ -8,7 +8,7 @@ using UnityEngine.UI;
 public class PlayerHealth : MonoBehaviour
 {
     private int health = 100;
-    private float iTime = 1.0f;
+    private float iTime = 3.0f;
     public TextMeshProUGUI healthCount;
 
     void Start()
