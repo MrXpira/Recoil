@@ -1747,7 +1747,7 @@ PrefabInstance:
       objectReference: {fileID: 1775985638}
     - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: totalBullets
-      value: 100
+      value: 35
       objectReference: {fileID: 0}
     - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: standardIssue
@@ -1848,6 +1848,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 705956389}
     m_Modifications:
+    - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: damage
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: reloadTime
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: totalBullets
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
       propertyPath: weapons.Array.data[1]
       value: 
@@ -2064,6 +2076,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1411402713}
     - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: reloadTime
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: theScrapper
       value: 
       objectReference: {fileID: 1415949656}
@@ -2071,6 +2087,10 @@ PrefabInstance:
       propertyPath: playerCamera
       value: 
       objectReference: {fileID: 1775985638}
+    - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: totalBullets
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: weapons.Array.size
       value: 3
