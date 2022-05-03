@@ -86,8 +86,10 @@ public class BasicEnemy : MonoBehaviour
         if (!alreadyAttacked)
         {
             Vector3 direction = playerPos.position - transform.position;
+            direction.y -= 1;
+            Vector3 dn = direction.normalized;
             Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();
-            projRb.AddForce(direction * 32f, ForceMode.Impulse);
+            projRb.AddForce(dn * 32f, ForceMode.Impulse);
             alreadyAttacked = true;
             Invoke(nameof(ResetAttack), attackDelay);
         }
