@@ -7,7 +7,6 @@ public class WeaponSwitch : MonoBehaviour
 
     public State activeWeapon;
     public GameObject[] weapons;
-
     // Start is called before the first frame update
     void Start()
     {

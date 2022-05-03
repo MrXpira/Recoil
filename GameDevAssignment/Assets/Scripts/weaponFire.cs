@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class weaponFire : MonoBehaviour
@@ -17,24 +18,56 @@ public class weaponFire : MonoBehaviour
     private float nextFire;
     public Rigidbody rb;
     private GameObject player;
+    public TextMeshProUGUI ammo; 
+    public int reloadTime;
+    public int totalBullets;
+    public int bulletCount;
+    private bool _reloading;
+    private bool isOverheating;
 
+    private int overheatMeter = 1000;
+    private int overheat;
+    public int overheatSpeed = 150;
     void Start()
     {
+        bulletCount = totalBullets;
         shotLine = GetComponent<LineRenderer>();
         fpsCam = GetComponentInParent<Camera>();
         gunAudio = GetComponent<AudioSource>();
         rb = GameObject.Find("FirstPersonController").GetComponent<Rigidbody>();
         player = GameObject.Find("FirstPersonController");
+        ammo = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
+        overheat = overheatMeter;
     }
 
     void Update()
     {
-        if (Input.GetButton("Fire1") && Time.time > nextFire)
+        if (!_reloading)
         {
+            ammo.text = "Charges: " + bulletCount;
+            if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets || bulletCount == 0)
+            {
+                ammo.text = "Reloading...";
+                bulletCount = 0;
+                _reloading = true;
+                StartCoroutine(reload());
+
+            }
+        }
+
+        
+        if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !isOverheating && !_reloading)
+        {
+
+            overheatMeter -= overheatSpeed;
+
             nextFire = Time.time + fireRate;
             StartCoroutine(ShotEffect());
             Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
             RaycastHit hit;
+
+            
+
             shotLine.SetPosition(0, gunEnd.position);
             if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
             {
@@ -55,10 +88,36 @@ public class weaponFire : MonoBehaviour
                 rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
                 
             }
-                
-        }
-    }
 
+            bulletCount -= 1;
+        } else
+        {
+
+            if (overheatMeter < overheat)
+            {
+                overheatMeter += 5;
+            }
+            
+        }
+        if (isOverheating)
+        {
+            ammo.text = "Overheat!";
+            StartCoroutine(reload());
+        }
+        
+    }
+    public IEnumerator reload()
+    {
+        
+        yield return new WaitForSeconds(reloadTime);
+        if (_reloading)
+        {
+            bulletCount = totalBullets;
+        }
+       
+        ammo.text = "Charges: " + bulletCount;
+        _reloading = false;
+    }
     private IEnumerator ShotEffect()
     {
         gunAudio.Play();
