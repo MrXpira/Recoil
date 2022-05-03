@@ -6,9 +6,10 @@ using UnityEngine.AI;
 public class BasicEnemy : MonoBehaviour
 {
     public int health;
-    //public PlayerMovement pm;
+    public FirstPersonController fpc;
     public NavMeshAgent agent;
     public Transform playerPos;
+    private Vector3 playerPosOld;
     public GameObject projectile;
     public LayerMask whatIsGround, whatIsPlayer;
 
@@ -18,8 +19,7 @@ public class BasicEnemy : MonoBehaviour
 
     public float attackDelay;
     bool alreadyAttacked;
-    private Vector3 enemyToPlayer;
-    private float turn;
+
 
     public float sightRange, attackRange;
     public bool playerInSightRange, playerInAttackRange;
@@ -27,8 +27,9 @@ public class BasicEnemy : MonoBehaviour
     void Start()
     {
         playerPos = GameObject.Find("FirstPersonController").transform;
+        playerPosOld = playerPos.position;
         agent = GetComponent<NavMeshAgent>();
-        //pm = GameObject.Find("FirstPersonPlayer").GetComponent<PlayerMovement>();
+        fpc = GameObject.Find("FirstPersonController").GetComponent<FirstPersonController>();
     }
 
     void Update()
@@ -36,7 +37,6 @@ public class BasicEnemy : MonoBehaviour
         playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
         playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
         playerPos = GameObject.Find("FirstPersonController").transform;
-        //Debug.Log(playerPos);
 
         if (!playerInSightRange && !playerInAttackRange)
         {
@@ -50,6 +50,8 @@ public class BasicEnemy : MonoBehaviour
         {
             Attack();
         }
+
+        playerPosOld = playerPos.position;
     }
 
     private void Patroling()
@@ -77,7 +79,6 @@ public class BasicEnemy : MonoBehaviour
     private void Attack()
     {
         agent.isStopped = true;
-
         Vector3 playerVector = new Vector3(playerPos.position.x, transform.position.y, playerPos.position.z);
         Vector3 targetVector = playerVector - transform.position;
         Quaternion rotation = Quaternion.LookRotation(targetVector, Vector3.up);
@@ -85,13 +86,27 @@ public class BasicEnemy : MonoBehaviour
 
         if (!alreadyAttacked)
         {
-            Vector3 direction = playerPos.position - transform.position;
-            direction.y -= 1;
-            Vector3 dn = direction.normalized;
-            Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();
-            projRb.AddForce(dn * 32f, ForceMode.Impulse);
-            alreadyAttacked = true;
-            Invoke(nameof(ResetAttack), attackDelay);
+            if (fpc.IsGrounded)
+            {
+                Vector3 direction = playerPos.position - transform.position;
+                direction.y -= 1;
+                Vector3 dn = direction.normalized;
+                Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();
+                projRb.AddForce(dn * 32f, ForceMode.Impulse);
+                alreadyAttacked = true;
+                Invoke(nameof(ResetAttack), attackDelay);
+            }
+            else
+            {
+                Vector3 direction = playerPos.position - transform.position;
+                Vector3 playerSpeed = (playerPosOld - playerPos.position) / Time.deltaTime;
+                direction.y -= 1;
+                Vector3 dn = (direction + playerSpeed).normalized;
+                Rigidbody projRb = Instantiate(projectile, transform.position + (Vector3.up * 1.5f), Quaternion.identity).GetComponent<Rigidbody>();
+                projRb.AddForce(dn * 32f, ForceMode.Impulse);
+                alreadyAttacked = true;
+                Invoke(nameof(ResetAttack), attackDelay);
+            }
         }
     }
 
