@@ -15,9 +15,11 @@ public class weaponFire : MonoBehaviour
     private WaitForSeconds shotDuration = new WaitForSeconds(0.1f);
     private AudioSource gunAudio;
     private LineRenderer shotLine;
+    public GameObject rocket;
     private float nextFire;
     public Rigidbody rb;
     private GameObject player;
+    public weaponType type;
     public TextMeshProUGUI ammo; 
     public int reloadTime;
     public int totalBullets;
@@ -62,31 +64,37 @@ public class weaponFire : MonoBehaviour
             overheatMeter -= overheatSpeed;
 
             nextFire = Time.time + fireRate;
-            StartCoroutine(ShotEffect());
-            Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
-            RaycastHit hit;
-
-            
-
-            shotLine.SetPosition(0, gunEnd.position);
-            if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
+            if (type == weaponType.TYPE_SINGLEFIRE)
             {
-                shotLine.SetPosition(1, hit.point);
-                BasicEnemy health = hit.collider.GetComponent<BasicEnemy>();
-                if (health != null)
+                StartCoroutine(ShotEffect());
+                Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
+                RaycastHit hit;
+                shotLine.SetPosition(0, gunEnd.position);
+                if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
                 {
-                    health.TakeDamage(damage);
+                    shotLine.SetPosition(1, hit.point);
+                    BasicEnemy health = hit.collider.GetComponent<BasicEnemy>();
+                    if (health != null)
+                    {
+                        health.TakeDamage(damage);
+                    }
+                }
+                else
+                {
+                    shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
+                }
+
+                if (!player.GetComponent<FirstPersonController>().IsGrounded || Camera.main.transform.rotation.eulerAngles.x >= 20)
+                {
+                    rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
+
                 }
             }
-            else
+            if(type == weaponType.TYPE_ROCKET)
             {
-                shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
-            }
-
-            if (!player.GetComponent<FirstPersonController>().IsGrounded || Camera.main.transform.rotation.eulerAngles.x >= 20)
-            {
-                rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
-                
+                //Rigidbody projRb = Instantiate(rocket, gunEnd).GetComponent<Rigidbody>();
+                Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
+                projRb.AddForce(transform.forward * 20f, ForceMode.Impulse);
             }
 
             bulletCount -= 1;
@@ -124,6 +132,11 @@ public class weaponFire : MonoBehaviour
         shotLine.enabled = true;
         yield return shotDuration;
         shotLine.enabled = false;
+    }
+    public enum weaponType
+    {
+        TYPE_SINGLEFIRE,
+        TYPE_ROCKET
     }
 }
 

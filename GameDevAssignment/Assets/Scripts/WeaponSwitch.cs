@@ -32,13 +32,19 @@ public class WeaponSwitch : MonoBehaviour
             activeWeapon = State.ACTIVEWEAPON_OLDRIFLE;
             showCurrentWeapon();
         }
+        else if (Input.GetKeyDown("4"))
+        {
+            activeWeapon = State.ACTIVEWEAPON_ROCKETLAUNCHER;
+            showCurrentWeapon();
+        }
     }
 
     public enum State
     {
         ACTIVEWEAPON_SCRAPPER,
         ACTIVEWEAPON_STANDARDISSUE,
-        ACTIVEWEAPON_OLDRIFLE
+        ACTIVEWEAPON_OLDRIFLE,
+        ACTIVEWEAPON_ROCKETLAUNCHER
     };
 
     private void showCurrentWeapon()
@@ -48,18 +54,28 @@ public class WeaponSwitch : MonoBehaviour
             weapons[0].SetActive(true);
             weapons[1].SetActive(false);
             weapons[2].SetActive(false);
+            weapons[3].SetActive(false);
         }
         if (activeWeapon == State.ACTIVEWEAPON_STANDARDISSUE)
         {
             weapons[0].SetActive(false);
             weapons[1].SetActive(true);
             weapons[2].SetActive(false);
+            weapons[3].SetActive(false);
         }
         if (activeWeapon == State.ACTIVEWEAPON_OLDRIFLE)
         {
             weapons[0].SetActive(false);
             weapons[1].SetActive(false);
             weapons[2].SetActive(true);
+            weapons[3].SetActive(false);
+        }
+        if (activeWeapon == State.ACTIVEWEAPON_ROCKETLAUNCHER)
+        {
+            weapons[0].SetActive(false);
+            weapons[1].SetActive(false);
+            weapons[2].SetActive(false);
+            weapons[3].SetActive(true);
         }
     }
 }
