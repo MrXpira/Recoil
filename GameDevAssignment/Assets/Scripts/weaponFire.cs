@@ -47,7 +47,7 @@ public class weaponFire : MonoBehaviour
         if (!reloading)
         {
             ammo.text = "Charges: " + bulletCount;
-            if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets || bulletCount == 0)
+            if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets)
             {
                 ammo.text = "Reloading...";
                 bulletCount = 0;
