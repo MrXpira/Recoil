@@ -6,7 +6,6 @@ public class PlayerProjectile : MonoBehaviour
 {
     public GameObject player;
     public GameObject explosion;
-    private GameObject explode;
 
     void Start()
     {
@@ -22,16 +21,8 @@ public class PlayerProjectile : MonoBehaviour
     {
         if (other.gameObject.tag != "Player")
         {
-            explode = Instantiate(explosion, transform.position, transform.rotation);
+            Instantiate(explosion, transform.position, transform.rotation);
             Destroy(gameObject);
-            StartCoroutine(explosionDeinstantiate());
         }
-    }
-
-    private IEnumerator explosionDeinstantiate()
-    {
-        Debug.Log("hello");
-        yield return new WaitForSeconds(3);
-        Destroy(explosion);
     }
 }

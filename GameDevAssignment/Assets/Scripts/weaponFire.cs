@@ -6,6 +6,7 @@ using UnityEngine;
 public class weaponFire : MonoBehaviour
 {
     private Camera fpsCam;
+    public WeaponSwitch ws;
     public int recoilForce;
     public int damage;
     public float fireRate;
@@ -26,7 +27,6 @@ public class weaponFire : MonoBehaviour
     public int bulletCount;
     private bool reloading;
     private bool isOverheating;
-
     private int overheatMeter = 1000;
     private int overheat;
     public int overheatSpeed = 150;
@@ -52,6 +52,7 @@ public class weaponFire : MonoBehaviour
                 ammo.text = "Reloading...";
                 bulletCount = 0;
                 reloading = true;
+                ws.reloading = true;
                 StartCoroutine(reload());
 
             }
@@ -92,7 +93,6 @@ public class weaponFire : MonoBehaviour
             }
             if (type == weaponType.TYPE_ROCKET)
             {
-                //Rigidbody projRb = Instantiate(rocket, gunEnd).GetComponent<Rigidbody>();
                 Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
                 projRb.AddForce(transform.forward * 20f, ForceMode.Impulse);
             }
@@ -129,6 +129,7 @@ public class weaponFire : MonoBehaviour
        
         ammo.text = "Charges: " + bulletCount;
         reloading = false;
+        ws.reloading = false;
     }
     private IEnumerator ShotEffect()
     {
