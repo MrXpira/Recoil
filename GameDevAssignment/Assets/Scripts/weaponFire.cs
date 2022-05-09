@@ -6,11 +6,11 @@ using UnityEngine;
 public class weaponFire : MonoBehaviour
 {
     private Camera fpsCam;
-    public int recoilForce = 5;
-    public int damage = 1;
-    public float fireRate = .35f;
-    public float weaponRange = 50f;
-    public float hitForce = 100f;
+    public int recoilForce;
+    public int damage;
+    public float fireRate;
+    public float weaponRange;
+    public float hitForce;
     public Transform gunEnd;
     private WaitForSeconds shotDuration = new WaitForSeconds(0.1f);
     private AudioSource gunAudio;
@@ -20,11 +20,11 @@ public class weaponFire : MonoBehaviour
     public Rigidbody rb;
     private GameObject player;
     public weaponType type;
-    public TextMeshProUGUI ammo; 
+    public TextMeshProUGUI ammo;
     public int reloadTime;
     public int totalBullets;
     public int bulletCount;
-    private bool _reloading;
+    private bool reloading;
     private bool isOverheating;
 
     private int overheatMeter = 1000;
@@ -44,21 +44,21 @@ public class weaponFire : MonoBehaviour
 
     void Update()
     {
-        if (!_reloading)
+        if (!reloading)
         {
             ammo.text = "Charges: " + bulletCount;
             if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets || bulletCount == 0)
             {
                 ammo.text = "Reloading...";
                 bulletCount = 0;
-                _reloading = true;
+                reloading = true;
                 StartCoroutine(reload());
 
             }
         }
 
-        
-        if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !isOverheating && !_reloading)
+
+        if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !isOverheating && !reloading)
         {
 
             overheatMeter -= overheatSpeed;
@@ -90,7 +90,7 @@ public class weaponFire : MonoBehaviour
 
                 }
             }
-            if(type == weaponType.TYPE_ROCKET)
+            if (type == weaponType.TYPE_ROCKET)
             {
                 //Rigidbody projRb = Instantiate(rocket, gunEnd).GetComponent<Rigidbody>();
                 Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
@@ -105,26 +105,30 @@ public class weaponFire : MonoBehaviour
             {
                 overheatMeter += 5;
             }
-            
+
         }
         if (isOverheating)
         {
             ammo.text = "Overheat!";
             StartCoroutine(reload());
         }
-        
+
     }
+    public bool isReloading {
+        get { return reloading; }
+    }
+
     public IEnumerator reload()
     {
         
         yield return new WaitForSeconds(reloadTime);
-        if (_reloading)
+        if (reloading)
         {
             bulletCount = totalBullets;
         }
        
         ammo.text = "Charges: " + bulletCount;
-        _reloading = false;
+        reloading = false;
     }
     private IEnumerator ShotEffect()
     {

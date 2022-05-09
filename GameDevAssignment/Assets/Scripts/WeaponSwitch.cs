@@ -7,6 +7,7 @@ public class WeaponSwitch : MonoBehaviour
 
     public State activeWeapon;
     public GameObject[] weapons;
+    public weaponFire weaponShoot;
     // Start is called before the first frame update
     void Start()
     {
@@ -16,27 +17,31 @@ public class WeaponSwitch : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //amogus
-        if (Input.GetKeyDown("1"))
+        if (!weaponShoot.isReloading)
         {
-            activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
-            showCurrentWeapon();
+            if (Input.GetKeyDown("1"))
+            {
+                activeWeapon = State.ACTIVEWEAPON_SCRAPPER;
+                showCurrentWeapon();
+            }
+            else if (Input.GetKeyDown("2"))
+            {
+                activeWeapon = State.ACTIVEWEAPON_STANDARDISSUE;
+                showCurrentWeapon();
+            }
+            else if (Input.GetKeyDown("3"))
+            {
+                activeWeapon = State.ACTIVEWEAPON_OLDRIFLE;
+                showCurrentWeapon();
+            }
+            else if (Input.GetKeyDown("4"))
+            {
+                activeWeapon = State.ACTIVEWEAPON_ROCKETLAUNCHER;
+                showCurrentWeapon();
+            }
+
         }
-        else if (Input.GetKeyDown("2"))
-        {
-            activeWeapon = State.ACTIVEWEAPON_STANDARDISSUE;
-            showCurrentWeapon();
-        }
-        else if (Input.GetKeyDown("3"))
-        {
-            activeWeapon = State.ACTIVEWEAPON_OLDRIFLE;
-            showCurrentWeapon();
-        }
-        else if (Input.GetKeyDown("4"))
-        {
-            activeWeapon = State.ACTIVEWEAPON_ROCKETLAUNCHER;
-            showCurrentWeapon();
-        }
+        
     }
 
     public enum State
