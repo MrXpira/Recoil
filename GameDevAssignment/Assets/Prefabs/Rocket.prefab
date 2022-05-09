@@ -12,6 +12,8 @@ GameObject:
   - component: {fileID: 8703396277361790973}
   - component: {fileID: 8703396277360659773}
   - component: {fileID: 1435960612293565810}
+  - component: {fileID: 4114229368980699332}
+  - component: {fileID: 2306378726411628962}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Untagged
@@ -98,3 +100,30 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &4114229368980699332
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8703396277362660349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7bea5e41df3b1f439d7f78d222360ec, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 4459864850019384750, guid: 6bacecc4f3df9584198879c73a6b6c36, type: 3}
+  explosion: {fileID: 100000, guid: 5d028565f79e270408884b995abc06ef, type: 3}
+--- !u!65 &2306378726411628962
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8703396277362660349}
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Size: {x: 2.5586097, y: 7.4863324, z: 2.5586104}
+  m_Center: {x: -0.00000023841858, y: 0.47512233, z: -0.00000011920932}

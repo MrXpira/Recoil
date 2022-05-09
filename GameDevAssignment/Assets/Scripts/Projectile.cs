@@ -8,7 +8,7 @@ public class Projectile : MonoBehaviour
     public float despawnDistance;
     public int damage = 10;
     public PlayerHealth player;
-    private bool alreadyHit = false;
+    //private bool alreadyHit = false;
 
     void Start()
     {
@@ -26,7 +26,7 @@ public class Projectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag == "Player" && !alreadyHit)
+        if (other.gameObject.tag == "Player" /*&& !alreadyHit*/)
         {
             player.damagePlayer(damage);
         }
