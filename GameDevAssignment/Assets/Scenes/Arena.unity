@@ -1262,6 +1262,7 @@ MonoBehaviour:
   - {fileID: 1358426424772627951}
   - {fileID: 1411402713}
   - {fileID: 801599126}
+  reloading: 0
 --- !u!1001 &706045396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1382,7 +1383,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoilForce: 100
+  ws: {fileID: 705956390}
+  recoilForce: 20
   damage: 10
   fireRate: 3
   weaponRange: 50
@@ -2226,6 +2228,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 705956389}
     m_Modifications:
     - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
+      propertyPath: ws
+      value: 
+      objectReference: {fileID: 705956390}
+    - target: {fileID: 1411402715, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: type
       value: 0
       objectReference: {fileID: 0}
@@ -2275,7 +2281,7 @@ PrefabInstance:
       objectReference: {fileID: 1411402713}
     - target: {fileID: 1411402716, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1411402716, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -2352,6 +2358,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 705956389}
     m_Modifications:
+    - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: ws
+      value: 
+      objectReference: {fileID: 705956390}
     - target: {fileID: 3172076166290576339, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
       propertyPath: damage
       value: 5
@@ -2576,6 +2586,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 705956389}
     m_Modifications:
     - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: ws
+      value: 
+      objectReference: {fileID: 705956390}
+    - target: {fileID: 1358426424772627953, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: oldRifle
       value: 
       objectReference: {fileID: 1411402713}
@@ -2613,7 +2627,7 @@ PrefabInstance:
       objectReference: {fileID: 1411402713}
     - target: {fileID: 1358426424772627954, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: m_Enabled
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1358426424772627954, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: m_Materials.Array.data[0]
