@@ -4,12 +4,13 @@ using UnityEngine;
 
 public class PlayerProjectile : MonoBehaviour
 {
+    private weaponFire rocketWf;
     public GameObject player;
     public GameObject explosion;
-
+    private float radius = 5.0f;
     void Start()
     {
-        
+        rocketWf = GameObject.Find("RocketLauncher").GetComponent<weaponFire>();
     }
 
     void Update()
@@ -21,8 +22,27 @@ public class PlayerProjectile : MonoBehaviour
     {
         if (other.gameObject.tag != "Player")
         {
+            damageEntities();
             Instantiate(explosion, transform.position, transform.rotation);
             Destroy(gameObject);
+        }
+    }
+
+    private void damageEntities()
+    {
+        RaycastHit[] hitUp = Physics.SphereCastAll(transform.position, radius, Vector3.up);
+        RaycastHit[] hitDown = Physics.SphereCastAll(transform.position, radius, Vector3.down);
+        foreach (RaycastHit hit in hitUp)
+        {
+            if(hit.collider.gameObject.tag == "Enemy")
+            {
+                hit.collider.gameObject.GetComponent<BasicEnemy>().TakeDamage(rocketWf.damage);
+            }
+            if (hit.collider.gameObject.tag == "Player")
+            {
+                hit.collider.gameObject.GetComponent<PlayerHealth>().damagePlayer(rocketWf.damage);
+                hit.collider.gameObject.GetComponent<Rigidbody>().AddForce((transform.position - hit.collider.gameObject.transform.position).normalized * -rocketWf.recoilForce, ForceMode.Impulse);
+            }
         }
     }
 }
