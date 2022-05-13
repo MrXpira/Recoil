@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class weaponFire : MonoBehaviour
 {
+    private GameManager gm;
     private Camera fpsCam;
     public WeaponSwitch ws;
     public int recoilForce;
@@ -40,79 +41,83 @@ public class weaponFire : MonoBehaviour
         player = GameObject.Find("FirstPersonController");
         ammo = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
         overheat = overheatMeter;
+        gm = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     void Update()
     {
-        if (!reloading)
+        if (gm.isRunning())
         {
-            ammo.text = "Charges: " + bulletCount;
-            if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets)
+            if (!reloading)
             {
-                ammo.text = "Reloading...";
-                bulletCount = 0;
-                reloading = true;
-                ws.reloading = true;
-                StartCoroutine(reload());
-
-            }
-        }
-
-
-        if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !isOverheating && !reloading)
-        {
-
-            overheatMeter -= overheatSpeed;
-
-            nextFire = Time.time + fireRate;
-            if (type == weaponType.TYPE_SINGLEFIRE)
-            {
-                StartCoroutine(ShotEffect());
-                Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
-                RaycastHit hit;
-                shotLine.SetPosition(0, gunEnd.position);
-                if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
+                ammo.text = "Charges: " + bulletCount;
+                if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets)
                 {
-                    shotLine.SetPosition(1, hit.point);
-                    BasicEnemy health = hit.collider.GetComponent<BasicEnemy>();
-                    if (health != null)
+                    ammo.text = "Reloading...";
+                    bulletCount = 0;
+                    reloading = true;
+                    ws.reloading = true;
+                    StartCoroutine(reload());
+
+                }
+            }
+
+
+            if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !isOverheating && !reloading)
+            {
+
+                overheatMeter -= overheatSpeed;
+
+                nextFire = Time.time + fireRate;
+                if (type == weaponType.TYPE_SINGLEFIRE)
+                {
+                    StartCoroutine(ShotEffect());
+                    Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
+                    RaycastHit hit;
+                    shotLine.SetPosition(0, gunEnd.position);
+                    if (Physics.Raycast(rayOrigin, fpsCam.transform.forward, out hit, weaponRange))
                     {
-                        health.TakeDamage(damage);
+                        shotLine.SetPosition(1, hit.point);
+                        BasicEnemy health = hit.collider.GetComponent<BasicEnemy>();
+                        if (health != null)
+                        {
+                            health.TakeDamage(damage);
+                        }
+                    }
+                    else
+                    {
+                        shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
+                    }
+
+                    if (!player.GetComponent<FirstPersonController>().IsGrounded || Camera.main.transform.rotation.eulerAngles.x >= 20)
+                    {
+                        rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
+
                     }
                 }
-                else
+                if (type == weaponType.TYPE_ROCKET)
                 {
-                    shotLine.SetPosition(1, rayOrigin + (fpsCam.transform.forward * weaponRange));
+                    Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
+                    projRb.AddForce(transform.forward * 20f, ForceMode.Impulse);
                 }
 
-                if (!player.GetComponent<FirstPersonController>().IsGrounded || Camera.main.transform.rotation.eulerAngles.x >= 20)
+                bulletCount -= 1;
+            }
+            else
+            {
+
+                if (overheatMeter < overheat)
                 {
-                    rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
-
+                    overheatMeter += 5;
                 }
+
             }
-            if (type == weaponType.TYPE_ROCKET)
+            if (isOverheating)
             {
-                Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
-                projRb.AddForce(transform.forward * 20f, ForceMode.Impulse);
+                ammo.text = "Overheat!";
+                StartCoroutine(reload());
             }
-
-            bulletCount -= 1;
-        } else
-        {
-
-            if (overheatMeter < overheat)
-            {
-                overheatMeter += 5;
-            }
-
         }
-        if (isOverheating)
-        {
-            ammo.text = "Overheat!";
-            StartCoroutine(reload());
-        }
-
     }
     public bool isReloading {
         get { return reloading; }

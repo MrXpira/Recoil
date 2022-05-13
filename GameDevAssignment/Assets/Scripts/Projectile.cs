@@ -14,6 +14,7 @@ public class Projectile : MonoBehaviour
     {
         startPos = transform.position;
         player = GameObject.Find("FirstPersonController").GetComponent<PlayerHealth>();
+
     }
 
     void Update()

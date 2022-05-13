@@ -28,10 +28,12 @@ public class GameManager : MonoBehaviour
                     panel.SetActive(false);
                     Debug.Log(g);
                     
+                    
                     break;
                 case GameState.RUNNING:
                     // Stuff to pause game
-
+                    Cursor.visible = true;
+                    Cursor.lockState = CursorLockMode.None;
                     g = GameState.PAUSED;
                     Debug.Log(g);
                     
@@ -51,6 +53,20 @@ public class GameManager : MonoBehaviour
         return g == GameState.RUNNING;
     }
 
+    public void setRunning()
+    {
+        g = GameState.RUNNING;
+    }
+
+    public void setPaused()
+    {
+        g = GameState.PAUSED;
+    }
+
+    public void setExitToMenu()
+    {
+        g = GameState.EXITTOMENU;
+    }
     enum GameState
     {
         RUNNING,
