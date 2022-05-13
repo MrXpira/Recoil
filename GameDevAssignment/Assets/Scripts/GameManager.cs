@@ -56,6 +56,8 @@ public class GameManager : MonoBehaviour
     public void setRunning()
     {
         g = GameState.RUNNING;
+        panel.SetActive(false);
+        Debug.Log(g);
     }
 
     public void setPaused()
