@@ -57,6 +57,10 @@ public class BasicEnemy : MonoBehaviour
 
             playerPosOld = playerPos.position;
         }
+        else
+        {
+            agent.SetDestination(transform.position);
+        }
     }
 
     private void Patroling()
