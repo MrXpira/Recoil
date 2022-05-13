@@ -335,10 +335,15 @@ MonoBehaviour:
   enemyPrefab: {fileID: 5590237930350381899, guid: b031c8eda99afb145a448cbcf995d3a6, type: 3}
   spawnPoints:
   - {fileID: 861167334}
-  - {fileID: 0}
-  - {fileID: 0}
+  - {fileID: 1968983424}
+  - {fileID: 171376422}
   enemyCount: 0
   waveNumber: 1
+--- !u!1 &171376422 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7790607840500544682, guid: 5caed52c24713ef4db7bbb168e4d2c39, type: 3}
+  m_PrefabInstance: {fileID: 1088345678}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &181611870
 GameObject:
   m_ObjectHideFlags: 0
@@ -1291,7 +1296,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &945226123
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2547,6 +2552,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5caed52c24713ef4db7bbb168e4d2c39, type: 3}
+--- !u!1 &1968983424 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7790607840500544682, guid: 5caed52c24713ef4db7bbb168e4d2c39, type: 3}
+  m_PrefabInstance: {fileID: 1965470582}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2009600187
 PrefabInstance:
   m_ObjectHideFlags: 0
