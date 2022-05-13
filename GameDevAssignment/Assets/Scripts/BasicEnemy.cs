@@ -5,6 +5,7 @@ using UnityEngine.AI;
 
 public class BasicEnemy : MonoBehaviour
 {
+    GameManager gm;
     public int health;
     public FirstPersonController fpc;
     public NavMeshAgent agent;
@@ -30,28 +31,32 @@ public class BasicEnemy : MonoBehaviour
         playerPosOld = playerPos.position;
         agent = GetComponent<NavMeshAgent>();
         fpc = GameObject.Find("FirstPersonController").GetComponent<FirstPersonController>();
+        gm = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
     void Update()
     {
-        playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
-        playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
-        playerPos = GameObject.Find("FirstPersonController").transform;
+        if (gm.isRunning())
+        {
+            playerInSightRange = Physics.CheckSphere(transform.position, sightRange, whatIsPlayer);
+            playerInAttackRange = Physics.CheckSphere(transform.position, attackRange, whatIsPlayer);
+            playerPos = GameObject.Find("FirstPersonController").transform;
 
-        if (!playerInSightRange && !playerInAttackRange)
-        {
-            Patroling();
-        }
-        else if (playerInSightRange && !playerInAttackRange)
-        {
-            ChasePlayer();
-        }
-        else if (playerInSightRange && playerInAttackRange)
-        {
-            Attack();
-        }
+            if (!playerInSightRange && !playerInAttackRange)
+            {
+                Patroling();
+            }
+            else if (playerInSightRange && !playerInAttackRange)
+            {
+                ChasePlayer();
+            }
+            else if (playerInSightRange && playerInAttackRange)
+            {
+                Attack();
+            }
 
-        playerPosOld = playerPos.position;
+            playerPosOld = playerPos.position;
+        }
     }
 
     private void Patroling()
