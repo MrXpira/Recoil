@@ -27,8 +27,9 @@ public class GameManager : MonoBehaviour
                     g = GameState.RUNNING;
                     panel.SetActive(false);
                     Debug.Log(g);
-                    
-                    
+                    Cursor.visible = false;
+                    Cursor.lockState = CursorLockMode.Confined;
+
                     break;
                 case GameState.RUNNING:
                     // Stuff to pause game
