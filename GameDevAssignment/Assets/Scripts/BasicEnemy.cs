@@ -6,6 +6,7 @@ using UnityEngine.AI;
 public class BasicEnemy : MonoBehaviour
 {
     GameManager gm;
+    SpawnManager sm;
     public int health;
     public FirstPersonController fpc;
     public NavMeshAgent agent;
@@ -32,6 +33,7 @@ public class BasicEnemy : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         fpc = GameObject.Find("FirstPersonController").GetComponent<FirstPersonController>();
         gm = GameObject.Find("GameManager").GetComponent<GameManager>();
+        sm = GameObject.Find("SpawnManager").GetComponent<SpawnManager>();
     }
 
     void Update()
@@ -139,7 +141,8 @@ public class BasicEnemy : MonoBehaviour
         health -= damage;
         if (health <= 0)
         {
-            Invoke(nameof(DestroyEnemy), 0.5f);
+            sm.enemiesDefeated++;
+            Invoke(nameof(DestroyEnemy), 0f);
         }
     }
     private void DestroyEnemy()

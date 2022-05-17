@@ -1,12 +1,16 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using TMPro;
 
 public class SpawnManager : MonoBehaviour
 {
     public GameObject enemyPrefab;
     public GameObject[] spawnPoints;
+    public TextMeshProUGUI enemiesLeft;
+    public TextMeshProUGUI enemiesDefeatedTxt;
     public int enemyCount;
+    public int enemiesDefeated = 0;
     public int waveNumber = 1;
     void Start()
     {
@@ -16,7 +20,9 @@ public class SpawnManager : MonoBehaviour
     void Update()
     {
         enemyCount = FindObjectsOfType<BasicEnemy>().Length;
-        if(enemyCount == 0)
+        enemiesLeft.text = "Enemies\r\nRemaining:\r\n" + enemyCount;
+        enemiesDefeatedTxt.text = "Enemies\r\nDefeated:\r\n" + enemiesDefeated;
+        if (enemyCount == 0)
         {
             waveNumber++;
             SpawnEnemyWave((int)Mathf.Pow(waveNumber, 2));
