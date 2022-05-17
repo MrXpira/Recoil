@@ -2667,7 +2667,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3872c3a5eddc1664ea78f00ddbc8577d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gm: {fileID: 0}
+  gm: {fileID: 1274793317}
 --- !u!1001 &1965470582
 PrefabInstance:
   m_ObjectHideFlags: 0
