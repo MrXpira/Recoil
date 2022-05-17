@@ -11,11 +11,11 @@ public class PlayerHealth : MonoBehaviour
     private float iTime = 0.2f;
     private float iCurrent = 0.0f;
     public TextMeshProUGUI healthCount;
-    private static Image healthBarImage;
+    public Image healthBarImage;
 
     void Start()
     {
-        healthBarImage = GameObject.Find("Health").GetComponent<Image>();
+        
     }
 
     void Update()
