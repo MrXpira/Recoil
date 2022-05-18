@@ -337,6 +337,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 8980455885786902142, guid: c51b587a643fa944fa19d252a93de20f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8980455886420714621, guid: c51b587a643fa944fa19d252a93de20f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8980455886467435759, guid: c51b587a643fa944fa19d252a93de20f, type: 3}
       propertyPath: m_Pivot.x
       value: 0
