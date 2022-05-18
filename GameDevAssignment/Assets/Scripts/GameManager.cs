@@ -59,6 +59,8 @@ public class GameManager : MonoBehaviour
         g = GameState.RUNNING;
         panel.SetActive(false);
         Debug.Log(g);
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Confined;
     }
 
     public void setPaused()

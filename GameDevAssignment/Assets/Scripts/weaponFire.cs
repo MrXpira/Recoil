@@ -31,6 +31,9 @@ public class weaponFire : MonoBehaviour
     private int overheatMeter = 1000;
     private int overheat;
     public int overheatSpeed = 150;
+    public float weaponKnockback = 10;
+    public float weaponKnockbackHorizMultiplyer = 1f;
+    public float weaponKnockbackMulitplyer = .5f;
     void Start()
     {
         bulletCount = totalBullets;
@@ -68,6 +71,9 @@ public class weaponFire : MonoBehaviour
 
                 overheatMeter -= overheatSpeed;
 
+
+
+                StartCoroutine(WeaponKnockback());
                 nextFire = Time.time + fireRate;
                 if (type == weaponType.TYPE_SINGLEFIRE)
                 {
@@ -143,6 +149,38 @@ public class weaponFire : MonoBehaviour
         shotLine.enabled = true;
         yield return shotDuration;
         shotLine.enabled = false;
+    }
+
+    public IEnumerator WeaponKnockback()
+    {
+        float currentRotation = transform.rotation.x;
+        //Vector3 currentPos = transform.position;
+        double counter = 0;
+        for (int i = (int)weaponKnockback; i > 0; i--)
+        {
+            counter += Time.deltaTime;
+            if (counter >= fireRate)
+            {
+                transform.eulerAngles = new Vector3(currentRotation, 0, 0);
+                //transform.position = currentPos;
+            }
+            transform.Rotate(-weaponKnockbackMulitplyer, 0, 0);
+            //transform.Translate(new Vector3(0, 0, weaponKnockbackHorizMultiplyer), Space.Self);
+            yield return null;
+        }
+        for (int i = (int)weaponKnockback; i > 0; i--)
+        {
+            counter += Time.deltaTime;
+            if (counter >= fireRate)
+            {
+                transform.eulerAngles = new Vector3(currentRotation, 0, 0);
+                //transform.position = currentPos;
+            }
+            transform.Rotate(weaponKnockbackMulitplyer, 0, 0);
+            //transform.position = currentPos;
+            yield return null;
+        }
+
     }
     public enum weaponType
     {
