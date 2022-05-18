@@ -1160,6 +1160,102 @@ MonoBehaviour:
   totalBullets: 4
   bulletCount: 0
   overheatSpeed: 150
+--- !u!82 &801599131
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 801599126}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 8300000, guid: 73b0e478c9b0c4242bc3c687a6869e81, type: 3}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &836175972
 GameObject:
   m_ObjectHideFlags: 0
@@ -3352,6 +3448,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: e26b0dc5a852afc47a67c8c86f9986ae, type: 2}
+    - target: {fileID: 1411402717, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 7e950513b9c6d734e8130770598861f3, type: 3}
+    - target: {fileID: 1411402717, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3700522155765107585, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: m_RootOrder
       value: 2
@@ -3403,6 +3507,10 @@ PrefabInstance:
     - target: {fileID: 5618583876658629638, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5618583876658629638, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
+      propertyPath: m_TagString
+      value: Weapon
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 569b4f0a28f6ff94ea6540b47d14f8f9, type: 3}
@@ -3504,6 +3612,18 @@ PrefabInstance:
       propertyPath: weapons.Array.data[2]
       value: 
       objectReference: {fileID: 1411402713}
+    - target: {fileID: 3172076166290576340, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: e196615aab553a14ab4e1aeb462c195c, type: 3}
+    - target: {fileID: 3172076166290576340, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3172076166290576341, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: m_UseWorldSpace
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3172076167250316594, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
       propertyPath: m_RootOrder
       value: 0
@@ -3555,6 +3675,10 @@ PrefabInstance:
     - target: {fileID: 3172076167250809106, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3172076167250809106, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+      propertyPath: m_TagString
+      value: Weapon
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
@@ -3670,6 +3794,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: b76be1d5f7a59924a8d66d42fdbfa9b5, type: 2}
+    - target: {fileID: 1358426424772627955, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 70c97e425596b8142b7b9163256c0868, type: 3}
+    - target: {fileID: 1358426424772627955, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: m_PlayOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5225196356778394838, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: m_Name
       value: StandardIssue
@@ -3677,6 +3809,10 @@ PrefabInstance:
     - target: {fileID: 5225196356778394838, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5225196356778394838, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
+      propertyPath: m_TagString
+      value: Weapon
       objectReference: {fileID: 0}
     - target: {fileID: 5230511198437486860, guid: b1f96ba7bca6bde4f875b44104df01bc, type: 3}
       propertyPath: m_RootOrder
@@ -3798,6 +3934,10 @@ PrefabInstance:
     - target: {fileID: 8399196937370011983, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8399196937370011983, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
+      propertyPath: m_TagString
+      value: Weapon
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}

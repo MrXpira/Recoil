@@ -10,7 +10,7 @@ public class PseudoVolumetricExplosion : MonoBehaviour {
 	public AnimationCurve maxRange = AnimationCurve.Linear(0, 0.2f, 1, 1);
 	public AnimationCurve clip = AnimationCurve.Linear(0.5f, 0.7f, 1, 0.5f);
 	public float timeScale = 1;
-
+	private AudioSource explosionAudio;
 	private Vector3 endScale;
 	private float startTime;
 
@@ -22,6 +22,8 @@ public class PseudoVolumetricExplosion : MonoBehaviour {
 		}
 		endScale = transform.localScale;
 		startTime = Time.time;
+		explosionAudio = GetComponent<AudioSource>();
+		explosionAudio.Play();
 		StartCoroutine(explosionDeinstantiate());
 	}
 
@@ -49,6 +51,7 @@ public class PseudoVolumetricExplosion : MonoBehaviour {
 
 	private IEnumerator explosionDeinstantiate()
 	{
+
 		yield return new WaitForSeconds(3);
 		Destroy(gameObject);
 	}

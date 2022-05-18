@@ -99,6 +99,7 @@ public class weaponFire : MonoBehaviour
                 {
                     Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
                     projRb.AddForce(transform.forward * 20f, ForceMode.Impulse);
+                    gunAudio.Play();
                 }
 
                 bulletCount -= 1;

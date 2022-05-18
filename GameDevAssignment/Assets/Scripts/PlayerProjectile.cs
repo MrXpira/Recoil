@@ -20,7 +20,7 @@ public class PlayerProjectile : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if (other.gameObject.tag != "Player")
+        if (other.gameObject.tag != "Player" && other.gameObject.tag != "Weapon")
         {
             damageEntities();
             Instantiate(explosion, transform.position, transform.rotation);
