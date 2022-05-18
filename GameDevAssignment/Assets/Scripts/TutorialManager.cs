@@ -7,39 +7,50 @@ public class TutorialManager : MonoBehaviour
 
     public GameObject[] tutorialMenus;
     public int currentMenu = 0;
+    public GameManager gameManager;
+    public GameObject panel;
     
     // Update is called once per frame
     void Update()
     {
-        switch (currentMenu)
+        if (gameManager.isRunning())
         {
-            case 0:
-                if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Alpha4))
-                {
-                    currentMenu++;
-                }
-                break;
-            case 1:
-                if (Input.GetButton("Fire1"))
-                {
-                    currentMenu++;
-                }
-                break;
-            case 2:
-                if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.Tab))
-                {
-                    currentMenu++;
-                }
-                break;
-            case 3:
-                if (Input.GetKeyDown(KeyCode.Space))
-                {
-                    gameObject.SetActive(false);
-                }
-                break;
+            panel.SetActive(true);
+            switch (currentMenu)
+            {
+                case 0:
+                    if (Input.GetKeyDown(KeyCode.Alpha2) || Input.GetKeyDown(KeyCode.Alpha3) || Input.GetKeyDown(KeyCode.Alpha4))
+                    {
+                        currentMenu++;
+                    }
+                    break;
+                case 1:
+                    if (Input.GetButton("Fire1"))
+                    {
+                        currentMenu++;
+                    }
+                    break;
+                case 2:
+                    if (Input.GetKeyDown(KeyCode.LeftShift) || Input.GetKeyDown(KeyCode.Tab))
+                    {
+                        currentMenu++;
+                    }
+                    break;
+                case 3:
+                    if (Input.GetKeyDown(KeyCode.Space))
+                    {
+                        gameObject.SetActive(false);
+                    }
+                    break;
 
+            }
+            activeMenu(currentMenu);
         }
-        activeMenu(currentMenu);
+        else
+        {
+            panel.SetActive(false);
+        }
+        
     }
     private void activeMenu(int menu)
     {
