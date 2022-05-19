@@ -105,7 +105,7 @@ public class weaponFire : MonoBehaviour
                 if (type == weaponType.TYPE_ROCKET)
                 {
                     Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
-                    projRb.AddForce(transform.forward * 20f, ForceMode.Impulse);
+                    projRb.AddForce(transform.forward * 40f, ForceMode.Impulse);
                     gunAudio.Play();
                 }
 
