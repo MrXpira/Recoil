@@ -1587,7 +1587,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_BuildHeightMesh: 0
-  m_NavMeshData: {fileID: 0}
+  m_NavMeshData: {fileID: 23800000, guid: 39655e94443873a4db0e8d948f32e360, type: 2}
 --- !u!1 &1389605379
 GameObject:
   m_ObjectHideFlags: 0
@@ -2029,7 +2029,7 @@ MonoBehaviour:
   m_OverrideVoxelSize: 0
   m_VoxelSize: 0.16666667
   m_BuildHeightMesh: 0
-  m_NavMeshData: {fileID: 23800000, guid: 434d8820bb90dc846a13b0646ffdcb65, type: 2}
+  m_NavMeshData: {fileID: 0}
 --- !u!1001 &1557796645
 PrefabInstance:
   m_ObjectHideFlags: 0
