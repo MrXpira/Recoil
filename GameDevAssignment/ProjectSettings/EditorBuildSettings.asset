@@ -6,15 +6,24 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/Level 1.unity
+    guid: 5e3a838ed89fc2f4da2d5342fb6b7738
+  - enabled: 1
+    path: Assets/Scenes/Level 2.unity
+    guid: ab1b4363936e31f47ba2db0ea8e2c57e
+  - enabled: 1
+    path: Assets/Scenes/Level 3.unity
+    guid: 5a39a40b7ced27242b4aa4d875e57e6a
+  - enabled: 1
+    path: Assets/Scenes/Level 4.unity
+    guid: 558e7a6267502f34ab24466beeb35b99
+  - enabled: 1
+    path: Assets/Scenes/Arena.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: 8972791fcabf9a84f9f46c4825989204
   - enabled: 1
     path: Assets/Scenes/Level Select.unity
     guid: 31148d702a8f4494597a55f9f4385e73
-  - enabled: 1
-    path: Assets/Scenes/Arena.unity
-    guid: 9fc0d4010bbf28b4594072e72b8655ab
-  - enabled: 1
-    path: Assets/Scenes/Level 1.unity
-    guid: 5e3a838ed89fc2f4da2d5342fb6b7738
   m_configObjects: {}
