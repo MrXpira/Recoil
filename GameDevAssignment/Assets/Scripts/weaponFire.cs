@@ -26,7 +26,7 @@ public class weaponFire : MonoBehaviour
     public int reloadTime;
     public int totalBullets;
     public int bulletCount;
-    private bool reloading;
+    public bool reloading;
     private bool isOverheating;
     private int overheatMeter = 1000;
     private int overheat;
@@ -100,6 +100,7 @@ public class weaponFire : MonoBehaviour
                         rb.AddForce(fpsCam.transform.forward * -recoilForce, ForceMode.Impulse);
 
                     }
+
                 }
                 if (type == weaponType.TYPE_ROCKET)
                 {
