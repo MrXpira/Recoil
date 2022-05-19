@@ -18,7 +18,9 @@ public class MenuButtons : MonoBehaviour
 
     public void Continue()
     {
+        Debug.Log("Button Pressed");
         gm.setRunning();
+
     }
 
     public void MainMenu()
