@@ -745,7 +745,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &251617889
 RectTransform:
   m_ObjectHideFlags: 0
@@ -821,7 +821,7 @@ RectTransform:
   - {fileID: 87424004}
   - {fileID: 545238796}
   m_Father: {fileID: 1179458219}
-  m_RootOrder: 1
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1104,7 +1104,7 @@ RectTransform:
   m_Children:
   - {fileID: 1554922023}
   m_Father: {fileID: 1179458219}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1141,7 +1141,7 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1179458219}
-  m_RootOrder: 5
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1351,7 +1351,7 @@ RectTransform:
   m_Children:
   - {fileID: 1323468782}
   m_Father: {fileID: 1179458219}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1791,15 +1791,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2494462001739391240, guid: 7b6ab938f82d7084e83c604b42362151, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 88.06
+      value: -96.58
       objectReference: {fileID: 0}
     - target: {fileID: 2494462001739391240, guid: 7b6ab938f82d7084e83c604b42362151, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 17.753
+      value: 17.773
       objectReference: {fileID: 0}
     - target: {fileID: 2494462001739391240, guid: 7b6ab938f82d7084e83c604b42362151, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.37
+      value: -0.09
       objectReference: {fileID: 0}
     - target: {fileID: 2494462001739391240, guid: 7b6ab938f82d7084e83c604b42362151, type: 3}
       propertyPath: m_LocalRotation.w
@@ -2041,11 +2041,11 @@ RectTransform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 1281340527}
+  - {fileID: 791876901}
   - {fileID: 410842732}
   - {fileID: 2077615139}
   - {fileID: 611405376}
   - {fileID: 832791967}
-  - {fileID: 791876901}
   m_Father: {fileID: 251617889}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2235,8 +2235,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 8980455884971411862, guid: c51b587a643fa944fa19d252a93de20f, type: 3}
+      propertyPath: m_Name
+      value: Menu Panel
+      objectReference: {fileID: 0}
+    - target: {fileID: 8980455884971411862, guid: c51b587a643fa944fa19d252a93de20f, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8980455884971411863, guid: c51b587a643fa944fa19d252a93de20f, type: 3}
       propertyPath: m_AnchorMax.x
@@ -2821,8 +2825,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Your mission is to get to the end of the level and collect KYLE, as fast
-    as possible. \n\nGood Luck.\n\n\nYou are finished with the tutorial. (Press SPACE
-    to close menu)"
+    as possible. \n\nGood Luck.\n\n\nYou are finished with the tutorial. "
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3752,7 +3755,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1913670723
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4045,7 +4048,7 @@ RectTransform:
   - {fileID: 1165664623}
   - {fileID: 1191402551}
   m_Father: {fileID: 1179458219}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
