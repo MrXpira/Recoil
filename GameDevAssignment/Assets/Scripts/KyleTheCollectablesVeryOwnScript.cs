@@ -9,8 +9,5 @@ public class KyleTheCollectablesVeryOwnScript : MonoBehaviour
     {
         transform.Rotate(Vector3.up / 14);
     }
-    private void OnTriggerEnter(Collider other)
-    {
-        
-    }
+    
 }

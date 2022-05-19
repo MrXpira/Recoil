@@ -7,11 +7,27 @@ using System;
 public class GameTimer : MonoBehaviour
 {
     public TextMeshProUGUI timer;
+    public GameManager gameManager;
     private float time;
+    private bool activeTime = true;
+
+
+    public GameObject endLevelScreen;
     // Update is called once per frame
     void Update()
     {
-        time += Time.deltaTime;
-        timer.SetText("Time:" + Math.Round(time, 3));
+        if (activeTime)
+        {
+            time += Time.deltaTime;
+            timer.SetText("Time:" + Math.Round(time, 3));
+        }
+    }
+    private void OnTriggerEnter(Collider other)
+    {
+        activeTime = false;
+        gameManager.setStop();
+
+        endLevelScreen.SetActive(true);
+        GameObject.Find("FinishedIn").GetComponent<TextMeshProUGUI>().SetText("Time: " + Math.Round(time, 3));
     }
 }

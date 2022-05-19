@@ -6,10 +6,9 @@ using UnityEngine.SceneManagement;
 public class MenuButtons : MonoBehaviour
 {
     public GameManager gm;
-    public int levelSelectScene;
-    public void LevelSelect ()
+    public void LevelSelect (int level)
     {
-        SceneManager.LoadScene(levelSelectScene);
+        SceneManager.LoadScene(level);
     }
 
     public void QuitGame ()

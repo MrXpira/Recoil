@@ -15,6 +15,10 @@ public class TutorialManager : MonoBehaviour
     {
         if (gameManager.isRunning())
         {
+            if (Input.GetKeyDown(KeyCode.LeftAlt))
+            {
+                gameObject.SetActive(false);
+            }
             panel.SetActive(true);
             switch (currentMenu)
             {
@@ -37,12 +41,11 @@ public class TutorialManager : MonoBehaviour
                     }
                     break;
                 case 3:
-                    if (Input.GetKeyDown(KeyCode.Space))
+                    if (Input.GetKeyDown(KeyCode.LeftAlt))
                     {
                         gameObject.SetActive(false);
                     }
                     break;
-
             }
             activeMenu(currentMenu);
         }

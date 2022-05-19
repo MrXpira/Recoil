@@ -8,12 +8,6 @@ public class GameManager : MonoBehaviour
 {
     GameState g;
     public GameObject panel;
-    
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
 
     // Update is called once per frame
     void Update()
@@ -44,6 +38,9 @@ public class GameManager : MonoBehaviour
                 case GameState.EXITTOMENU:
                     //Go to main menu switch scene 
                     break;
+                case GameState.STOP:
+
+                    break;
             }
 
         }
@@ -69,6 +66,14 @@ public class GameManager : MonoBehaviour
         g = GameState.PAUSED;
     }
 
+    public void setStop()
+    {
+        g = GameState.STOP;
+        Cursor.visible = true;
+        Cursor.lockState = CursorLockMode.None;
+        Debug.Log(g);
+    }
+
     public void setExitToMenu()
     {
         g = GameState.EXITTOMENU;
@@ -77,6 +82,7 @@ public class GameManager : MonoBehaviour
     {
         RUNNING,
         PAUSED,
-        EXITTOMENU
+        EXITTOMENU,
+        STOP
     }
 }
