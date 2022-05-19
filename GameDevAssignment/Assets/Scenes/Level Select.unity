@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641258, b: 0.5748172, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -473,7 +473,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
@@ -581,6 +581,26 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1268850370}
     m_Modifications:
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1268850373}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ChangeLevel, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -969,7 +989,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
@@ -1203,7 +1223,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
@@ -1510,6 +1530,26 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1268850370}
     m_Modifications:
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1268850373}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ChangeLevel, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1616,6 +1656,26 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1268850370}
     m_Modifications:
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1268850373}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ChangeLevel, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1722,6 +1782,26 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1268850370}
     m_Modifications:
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1268850373}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadLevel
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: ChangeLevel, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311681, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
