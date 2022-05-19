@@ -30,4 +30,11 @@ public class GameTimer : MonoBehaviour
         endLevelScreen.SetActive(true);
         GameObject.Find("FinishedIn").GetComponent<TextMeshProUGUI>().SetText("Time: " + Math.Round(time, 3));
     }
+    public float currentTime
+    {
+        get
+        {
+            return time;
+        }
+    }
 }

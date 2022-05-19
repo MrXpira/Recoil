@@ -4,15 +4,18 @@ using UnityEngine;
 using TMPro;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using System;
 
 public class PlayerHealth : MonoBehaviour
 {
     public int health = 100;
     private float iTime = 0.2f;
     private float iCurrent = 0.0f;
-    public TextMeshProUGUI healthCount;
     public Image healthBarImage;
 
+    public GameManager gameManager;
+    public GameObject deathScreen;
+    public GameTimer time;
     void Start()
     {
         
@@ -20,12 +23,20 @@ public class PlayerHealth : MonoBehaviour
 
     void Update()
     {
-        if (health <= 0)
+        if(gameManager.isRunning())
         {
-            Debug.Log("Game over!");
+            if (health <= 0)
+            {
+                Debug.Log("Game over!");
+
+                deathScreen.SetActive(true);
+                gameManager.setStop();
+
+                GameObject.Find("DiedIn").GetComponent<TextMeshProUGUI>().SetText("You Incredibly managed to die in " + Math.Round(time.currentTime, 3) + " seconds. WOW");
+            }
+           
+            healthBarImage.fillAmount = health / 100.0f;
         }
-        healthCount.text = "Health: " + health;
-        healthBarImage.fillAmount = health / 100.0f;
     }
 
     public void damagePlayer(int damage)
