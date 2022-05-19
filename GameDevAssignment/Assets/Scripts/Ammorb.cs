@@ -14,9 +14,11 @@ public class Ammorb : MonoBehaviour
         if(other.gameObject.tag == "Player")
         {
             weaponFire wf = other.gameObject.GetComponentInChildren<weaponFire>();
+            wf.bulletCount = wf.totalBullets;
             wf.ammo.text = "Charges: " + wf.bulletCount;
             wf.reloading = false;
             wf.ws.reloading = false;
+            Destroy(gameObject);
         }
     }
 }
