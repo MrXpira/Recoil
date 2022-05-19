@@ -294,10 +294,6 @@ public class FirstPersonController : MonoBehaviour
 
             if (enableSprint)
             {
-                if (Input.GetKeyDown(KeyCode.LeftShift))
-                {
-                   // playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, sprintFOV, sprintFOVStepTime * Time.deltaTime);
-                }
                 if (isSprinting)
                 {
                     isZoomed = false;
