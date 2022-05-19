@@ -21,7 +21,7 @@ public class GameTimer : MonoBehaviour
             if (activeTime)
             {
                 time += Time.deltaTime;
-                timer.SetText("Time:" + Math.Round(time, 3));
+                timer.SetText("Time: " + Math.Round(time, 3));
             }
         }
     }
