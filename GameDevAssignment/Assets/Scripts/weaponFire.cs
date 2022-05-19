@@ -15,7 +15,7 @@ public class weaponFire : MonoBehaviour
     public float hitForce;
     public Transform gunEnd;
     private WaitForSeconds shotDuration = new WaitForSeconds(0.1f);
-    private AudioSource gunAudio;
+    private AudioSource[] gunAudio;
     private LineRenderer shotLine;
     public GameObject rocket;
     private float nextFire;
@@ -39,7 +39,7 @@ public class weaponFire : MonoBehaviour
         bulletCount = totalBullets;
         shotLine = GetComponent<LineRenderer>();
         fpsCam = GetComponentInParent<Camera>();
-        gunAudio = GetComponent<AudioSource>();
+        gunAudio = GetComponents<AudioSource>();
         rb = GameObject.Find("FirstPersonController").GetComponent<Rigidbody>();
         player = GameObject.Find("FirstPersonController");
         ammo = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
@@ -106,7 +106,7 @@ public class weaponFire : MonoBehaviour
                 {
                     Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
                     projRb.AddForce(transform.forward * 40f, ForceMode.Impulse);
-                    gunAudio.Play();
+                    gunAudio[0].Play();
                 }
 
                 bulletCount -= 1;
@@ -133,7 +133,7 @@ public class weaponFire : MonoBehaviour
 
     public IEnumerator reload()
     {
-        
+        gunAudio[1].Play();
         yield return new WaitForSeconds(reloadTime);
         if (reloading)
         {
@@ -146,7 +146,7 @@ public class weaponFire : MonoBehaviour
     }
     private IEnumerator ShotEffect()
     {
-        gunAudio.Play();
+        gunAudio[0].Play();
         shotLine.enabled = true;
         yield return shotDuration;
         shotLine.enabled = false;
