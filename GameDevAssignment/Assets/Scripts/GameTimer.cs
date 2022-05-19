@@ -16,10 +16,13 @@ public class GameTimer : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (activeTime)
+        if (gameManager.isRunning())
         {
-            time += Time.deltaTime;
-            timer.SetText("Time:" + Math.Round(time, 3));
+            if (activeTime)
+            {
+                time += Time.deltaTime;
+                timer.SetText("Time:" + Math.Round(time, 3));
+            }
         }
     }
     private void OnTriggerEnter(Collider other)
