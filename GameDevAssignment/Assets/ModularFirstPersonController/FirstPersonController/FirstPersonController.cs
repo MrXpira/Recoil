@@ -58,21 +58,19 @@ public class FirstPersonController : MonoBehaviour
     #region Movement Variables
 
     public bool playerCanMove = true;
-    public float walkSpeed = 5f;
-    public float maxVelocityChange = 10f;
+    private float walkSpeed = 10f;
+    public float maxVelocityChange = 100000f;
 
     // Internal Variables
     private bool isWalking = false;
 
     // Gravity Force
-    private float gravity = 10;
+    private float gravity = 15;
 
     #region Sprint
 
-    public bool enableSprint = true;
-    public bool unlimitedSprint = false;
     public KeyCode sprintKey = KeyCode.LeftShift;
-    public float sprintSpeed = 7f;
+    private float sprintSpeed = 13f;
     public float sprintDuration = 5f;
     public float sprintCooldown = .5f;
     public float sprintFOV = 80f;
@@ -101,7 +99,7 @@ public class FirstPersonController : MonoBehaviour
 
     public bool enableJump = true;
     public KeyCode jumpKey = KeyCode.Space;
-    public float jumpPower = 10f;
+    private float jumpPower = 800f;
 
     // Internal Variables
     private bool _isGrounded = false;
@@ -153,12 +151,6 @@ public class FirstPersonController : MonoBehaviour
         playerCamera.fieldOfView = fov;
         originalScale = transform.localScale;
         jointOriginalPos = joint.localPosition;
-
-        if (!unlimitedSprint)
-        {
-            sprintRemaining = sprintDuration;
-            sprintCooldownReset = sprintCooldown;
-        }
     }
 
     void Start()
@@ -219,7 +211,8 @@ public class FirstPersonController : MonoBehaviour
 
     private void Update()
     {
-        if (gm.isRunning()) {
+        if (gm.isRunning())
+        {
             #region Camera
 
             // Control camera movement
@@ -292,52 +285,15 @@ public class FirstPersonController : MonoBehaviour
 
             #region Sprint
 
-            if (enableSprint)
+
+            if (isSprinting)
             {
-                if (isSprinting)
-                {
-                    isZoomed = false;
-                    playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, sprintFOV, sprintFOVStepTime * Time.deltaTime);
-
-                    // Drain sprint remaining while sprinting
-                    if (!unlimitedSprint)
-                    {
-                        sprintRemaining -= 1 * Time.deltaTime;
-                        if (sprintRemaining <= 0)
-                        {
-                            isSprinting = false;
-                            isSprintCooldown = true;
-                        }
-                    }
-                }
-                else
-                {
-                    // Regain sprint while not sprinting
-                    sprintRemaining = Mathf.Clamp(sprintRemaining += 1 * Time.deltaTime, 0, sprintDuration);
-                }
-
-                // Handles sprint cooldown 
-                // When sprint remaining == 0 stops sprint ability until hitting cooldown
-                if (isSprintCooldown)
-                {
-                    sprintCooldown -= 1 * Time.deltaTime;
-                    if (sprintCooldown <= 0)
-                    {
-                        isSprintCooldown = false;
-                    }
-                }
-                else
-                {
-                    sprintCooldown = sprintCooldownReset;
-                }
-
-                // Handles sprintBar 
-                if (useSprintBar && !unlimitedSprint)
-                {
-                    float sprintRemainingPercent = sprintRemaining / sprintDuration;
-                    sprintBar.transform.localScale = new Vector3(sprintRemainingPercent, 1f, 1f);
-                }
+                isZoomed = false;
+                playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, sprintFOV, sprintFOVStepTime * Time.deltaTime);       
             }
+        
+
+            
 
             #endregion
 
@@ -407,10 +363,10 @@ public class FirstPersonController : MonoBehaviour
                     isWalking = false;
                 }
                 // All movement calculations while sprint is active
-                if (enableSprint && Input.GetKey(sprintKey) && sprintRemaining > 0f && !isSprintCooldown && _isGrounded)
+                if ( Input.GetKey(sprintKey) && _isGrounded && !isCrouched)
                 {
+                    
                     targetVelocity = transform.TransformDirection(targetVelocity) * sprintSpeed;
-
                     Vector3 velocityChange = moveToTargetVelocity(targetVelocity);
 
                     // Player is only moving when valocity change != 0
@@ -418,44 +374,37 @@ public class FirstPersonController : MonoBehaviour
                     if (velocityChange.x != 0 || velocityChange.z != 0)
                     {
                         isSprinting = true;
-
-                        if (isCrouched)
-                        {
-                            Crouch();
-                        }
-
-                        if (hideBarWhenFull && !unlimitedSprint)
-                        {
-                            sprintBarCG.alpha += 5 * Time.deltaTime;
-                        }
                     }
 
                     rb.AddForce(velocityChange, ForceMode.VelocityChange);
+
                 }
                 // All movement calculations while walking
                 else
                 {
-                    isSprinting = false;
-
-                    if (hideBarWhenFull && sprintRemaining == sprintDuration)
-                    {
-                        sprintBarCG.alpha -= 3 * Time.deltaTime;
-                    }
-
-                    targetVelocity = transform.TransformDirection(targetVelocity) * walkSpeed;
-                    Vector3 velocityChange = moveToTargetVelocity(targetVelocity);
-
                     if (_isGrounded)
                     {
+                        isSprinting = false;
+                    }
+
+                    if (_isGrounded && !isCrouched)
+                    {
+                        targetVelocity = transform.TransformDirection(targetVelocity) * walkSpeed;
+                        Vector3 velocityChange = moveToTargetVelocity(targetVelocity);
+
+                    
                         rb.AddForce(velocityChange, ForceMode.VelocityChange);
                     }
                 }
             }
             #endregion
             
-        } else {
-            
-            rb.velocity = new Vector3(0,0,0); }
+        }
+        else
+        {
+
+            rb.velocity = new Vector3(0, 0, 0);
+        }
     }
 
     private Vector3 moveToTargetVelocity(Vector3 targetVelocity)
@@ -465,7 +414,7 @@ public class FirstPersonController : MonoBehaviour
         Vector3 velocityChange = (targetVelocity - velocity);
         velocityChange.x = Mathf.Clamp(velocityChange.x, -maxVelocityChange, maxVelocityChange);
         velocityChange.z = Mathf.Clamp(velocityChange.z, -maxVelocityChange, maxVelocityChange);
-        velocityChange.y = 0;
+        //velocityChange.y = 0;
 
         return velocityChange;
     }
@@ -494,17 +443,17 @@ public class FirstPersonController : MonoBehaviour
     private void Jump()
     {
         // Adds force to the player rigidbody to jump
-        if (_isGrounded)
+        if (_isGrounded && !isCrouched)
         {
             rb.AddForce(Vector3.up * jumpPower, ForceMode.Impulse);
             _isGrounded = false;
         }
 
-        // When crouched and using toggle system, will uncrouch for a jump
-        if (isCrouched && !holdToCrouch)
+/*        // When crouched and using toggle system, will uncrouch for a jump
+        if (!isCrouched)
         {
             Crouch();
-        }
+        }*/
     }
 
     private void Crouch()
@@ -649,7 +598,6 @@ public class FirstPersonControllerEditor : Editor
         fpc.playerCanMove = EditorGUILayout.ToggleLeft(new GUIContent("Enable Player Movement", "Determines if the player is allowed to move."), fpc.playerCanMove);
 
         GUI.enabled = fpc.playerCanMove;
-        fpc.walkSpeed = EditorGUILayout.Slider(new GUIContent("Walk Speed", "Determines how fast the player will move while walking."), fpc.walkSpeed, .1f, fpc.sprintSpeed);
         GUI.enabled = true;
 
         EditorGUILayout.Space();
@@ -658,12 +606,7 @@ public class FirstPersonControllerEditor : Editor
 
         GUILayout.Label("Sprint", new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, fontStyle = FontStyle.Bold, fontSize = 13 }, GUILayout.ExpandWidth(true));
 
-        fpc.enableSprint = EditorGUILayout.ToggleLeft(new GUIContent("Enable Sprint", "Determines if the player is allowed to sprint."), fpc.enableSprint);
-
-        GUI.enabled = fpc.enableSprint;
-        fpc.unlimitedSprint = EditorGUILayout.ToggleLeft(new GUIContent("Unlimited Sprint", "Determines if 'Sprint Duration' is enabled. Turning this on will allow for unlimited sprint."), fpc.unlimitedSprint);
         fpc.sprintKey = (KeyCode)EditorGUILayout.EnumPopup(new GUIContent("Sprint Key", "Determines what key is used to sprint."), fpc.sprintKey);
-        fpc.sprintSpeed = EditorGUILayout.Slider(new GUIContent("Sprint Speed", "Determines how fast the player will move while sprinting."), fpc.sprintSpeed, fpc.walkSpeed, 20f);
 
         //GUI.enabled = !fpc.unlimitedSprint;
         fpc.sprintDuration = EditorGUILayout.Slider(new GUIContent("Sprint Duration", "Determines how long the player can sprint while unlimited sprint is disabled."), fpc.sprintDuration, 1f, 20f);
@@ -718,7 +661,6 @@ public class FirstPersonControllerEditor : Editor
 
         GUI.enabled = fpc.enableJump;
         fpc.jumpKey = (KeyCode)EditorGUILayout.EnumPopup(new GUIContent("Jump Key", "Determines what key is used to jump."), fpc.jumpKey);
-        fpc.jumpPower = EditorGUILayout.Slider(new GUIContent("Jump Power", "Determines how high the player will jump."), fpc.jumpPower, .1f, 20f);
         GUI.enabled = true;
 
         EditorGUILayout.Space();
