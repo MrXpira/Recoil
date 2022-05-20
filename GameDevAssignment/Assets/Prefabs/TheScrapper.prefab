@@ -353,18 +353,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoilForce: 10
+  ws: {fileID: 0}
+  recoilForce: 1000
   damage: 3
   fireRate: 0.6
   weaponRange: 50
   hitForce: 100
   gunEnd: {fileID: 3172076166945634726}
-  weapons:
-  - {fileID: 3172076167250809106}
-  - {fileID: 0}
-  - {fileID: 0}
+  rocket: {fileID: 0}
   rb: {fileID: 0}
-  activeWeapon: 0
+  type: 0
+  ammo: {fileID: 0}
+  reloadTime: 0
+  totalBullets: 0
+  bulletCount: 0
+  reloading: 0
+  overheatSpeed: 0
+  weaponKnockback: 0
+  weaponKnockbackHorizMultiplyer: 0
+  weaponKnockbackMulitplyer: 0
 --- !u!114 &3172076166290576342
 MonoBehaviour:
   m_ObjectHideFlags: 0

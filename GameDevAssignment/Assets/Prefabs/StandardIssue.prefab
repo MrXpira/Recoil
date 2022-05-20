@@ -336,17 +336,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  recoilForce: 3
+  ws: {fileID: 0}
+  recoilForce: 300
   damage: 2
   fireRate: 0.35
   weaponRange: 80
   hitForce: 100
   gunEnd: {fileID: 3857873838033093959}
-  theScrapper: {fileID: 0}
-  standardIssue: {fileID: 5225196356778394838}
-  oldRifle: {fileID: 0}
-  pm: {fileID: 0}
-  activeWeapon: 0
+  rocket: {fileID: 0}
+  rb: {fileID: 0}
+  type: 0
+  ammo: {fileID: 0}
+  reloadTime: 6
+  totalBullets: 35
+  bulletCount: 0
+  reloading: 0
+  overheatSpeed: 0
+  weaponKnockback: 0
+  weaponKnockbackHorizMultiplyer: 0
+  weaponKnockbackMulitplyer: 0
 --- !u!1 &8962610722875934039
 GameObject:
   m_ObjectHideFlags: 0
