@@ -2422,8 +2422,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7095838727455117259}
         m_TargetAssemblyTypeName: MenuButtons, Assembly-CSharp
-        m_MethodName: LevelSelect
-        m_Mode: 3
+        m_MethodName: LoadCurrentLevel
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -6074,6 +6074,10 @@ PrefabInstance:
       objectReference: {fileID: 2328237376209061642}
     - target: {fileID: 5389406610564343589, guid: 1078ca0b69c07224e8b244b69b3485bc, type: 3}
       propertyPath: m_Name
+      value: Main Menu
+      objectReference: {fileID: 0}
+    - target: {fileID: 8815977794864612280, guid: 1078ca0b69c07224e8b244b69b3485bc, type: 3}
+      propertyPath: m_text
       value: Main Menu
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -12,15 +12,15 @@ public class PlayerHealth : MonoBehaviour
     private float iTime = 0.2f;
     private float iCurrent = 0.0f;
     public Image healthBarImage;
-    private GameObject takingDamage;
+    public GameObject takingDamage;
     private GameManager gameManager;
-    private GameObject deathScreen;
+    public GameObject deathScreen;
     private GameTimer time;
     void Start()
     {
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        deathScreen = GameObject.Find("Death Screen").GetComponent<GameObject>();
-        takingDamage = GameObject.Find("Taking Damage").GetComponent<GameObject>();
+        //deathScreen = GameObject.Find("Death Screen").GetComponent<GameObject>();
+        //takingDamage = GameObject.Find("Taking Damage").GetComponent<GameObject>();
         //healthBarImage = GameObject.Find("HealthBackground").GetComponent<Image>();
         time = GameObject.Find("Robot Kyle").GetComponent<GameTimer>();
     }
