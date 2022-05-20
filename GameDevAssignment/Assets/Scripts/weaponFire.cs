@@ -27,13 +27,7 @@ public class weaponFire : MonoBehaviour
     public int totalBullets;
     public int bulletCount;
     public bool reloading;
-    private bool isOverheating;
-    private int overheatMeter = 1000;
-    private int overheat;
-    public int overheatSpeed = 150;
-    public float weaponKnockback = 10;
-    public float weaponKnockbackHorizMultiplyer = 1f;
-    public float weaponKnockbackMulitplyer = .5f;
+
     void Start()
     {
         bulletCount = totalBullets;
@@ -43,7 +37,6 @@ public class weaponFire : MonoBehaviour
         rb = GameObject.Find("FirstPersonController").GetComponent<Rigidbody>();
         player = GameObject.Find("FirstPersonController");
         ammo = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
-        overheat = overheatMeter;
         gm = GameObject.Find("GameManager").GetComponent<GameManager>();
     }
 
@@ -66,14 +59,8 @@ public class weaponFire : MonoBehaviour
             }
 
 
-            if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !isOverheating && !reloading)
+            if (Input.GetButton("Fire1") && Time.time > nextFire && bulletCount > 0 && !reloading)
             {
-
-                overheatMeter -= overheatSpeed;
-
-
-
-                StartCoroutine(WeaponKnockback());
                 nextFire = Time.time + fireRate;
                 if (type == weaponType.TYPE_SINGLEFIRE)
                 {
@@ -111,20 +98,6 @@ public class weaponFire : MonoBehaviour
 
                 bulletCount -= 1;
             }
-            else
-            {
-
-                if (overheatMeter < overheat)
-                {
-                    overheatMeter += 5;
-                }
-
-            }
-            if (isOverheating)
-            {
-                ammo.text = "Overheat!";
-                StartCoroutine(reload());
-            }
         }
     }
     public bool isReloading {
@@ -152,7 +125,8 @@ public class weaponFire : MonoBehaviour
         shotLine.enabled = false;
     }
 
-    public IEnumerator WeaponKnockback()
+    // Added a recoil "animation" to the weapon. Super buggy. Depricated
+    /*public IEnumerator WeaponKnockback()
     {
         float currentRotation = transform.rotation.x;
         //Vector3 currentPos = transform.position;
@@ -180,9 +154,9 @@ public class weaponFire : MonoBehaviour
             transform.Rotate(weaponKnockbackMulitplyer, 0, 0);
             //transform.position = currentPos;
             yield return null;
-        }
+        }*/
 
-    }
+   // }
     public enum weaponType
     {
         TYPE_SINGLEFIRE,
