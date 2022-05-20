@@ -325,8 +325,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 93da20915ffc7b0459728943da1859d8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  timer: {fileID: 0}
-  gameManager: {fileID: 2224143866940658013}
   endLevelScreen: {fileID: 0}
 --- !u!1 &6479971712495538324
 GameObject:
@@ -466,6 +464,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6479971712495538325}
     m_Modifications:
+    - target: {fileID: 622945724207038501, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 895042963431440852, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
       propertyPath: gm
       value: 
