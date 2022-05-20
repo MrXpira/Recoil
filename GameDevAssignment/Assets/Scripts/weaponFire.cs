@@ -38,6 +38,7 @@ public class weaponFire : MonoBehaviour
         player = GameObject.Find("FirstPersonController");
         ammo = GameObject.Find("Ammo").GetComponent<TextMeshProUGUI>();
         gm = GameObject.Find("GameManager").GetComponent<GameManager>();
+        Debug.Log(gameObject.name);
     }
 
     void Update()
@@ -47,7 +48,7 @@ public class weaponFire : MonoBehaviour
         {
             if (!reloading)
             {
-                //ammo.text = "Charges: " + bulletCount;
+                ammo.text = "Charges: " + bulletCount;
                 if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets)
                 {
                     ammo.text = "Reloading...";
@@ -55,7 +56,6 @@ public class weaponFire : MonoBehaviour
                     reloading = true;
                     ws.reloading = true;
                     StartCoroutine(reload());
-
                 }
             }
 
@@ -65,6 +65,7 @@ public class weaponFire : MonoBehaviour
                 nextFire = Time.time + fireRate;
                 if (type == weaponType.TYPE_SINGLEFIRE)
                 {
+                    bulletCount -= 1;
                     StartCoroutine(ShotEffect());
                     Vector3 rayOrigin = fpsCam.ViewportToWorldPoint(new Vector3(0.5f, 0.5f, 0));
                     RaycastHit hit;
@@ -92,17 +93,21 @@ public class weaponFire : MonoBehaviour
                 }
                 if (type == weaponType.TYPE_ROCKET)
                 {
+                    bulletCount -= 1;
                     Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
                     projRb.AddForce(transform.forward * 50f, ForceMode.Impulse);
                     gunAudio[0].Play();
                 }
-                bulletCount -= 1;
                 ammo.text = "Charges: " + bulletCount;
             }
         }
     }
     public bool isReloading {
         get { return reloading; }
+    }
+    public int currentBullets
+    {
+        set { bulletCount = value; }
     }
 
     public IEnumerator reload()
