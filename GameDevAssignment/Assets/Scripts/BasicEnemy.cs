@@ -33,7 +33,7 @@ public class BasicEnemy : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         fpc = GameObject.Find("FirstPersonController").GetComponent<FirstPersonController>();
         gm = GameObject.Find("GameManager").GetComponent<GameManager>();
-        sm = GameObject.Find("SpawnManager").GetComponent<SpawnManager>();
+        sm = GameObject.Find("Spawn Manager").GetComponent<SpawnManager>();
     }
 
     void Update()

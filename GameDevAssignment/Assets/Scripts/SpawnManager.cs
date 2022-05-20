@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using TMPro;
 
 public class SpawnManager : MonoBehaviour
@@ -14,18 +15,26 @@ public class SpawnManager : MonoBehaviour
     public int waveNumber = 1;
     void Start()
     {
-        SpawnEnemyWave((int)Mathf.Pow(waveNumber, 2));
+        if (SceneManager.GetActiveScene().name == "Arena")
+        {
+            SpawnEnemyWave((int)Mathf.Pow(waveNumber, 2));
+            enemiesLeft.gameObject.SetActive(true);
+            enemiesDefeatedTxt.gameObject.SetActive(true);
+        }
     }
 
     void Update()
     {
-        enemyCount = FindObjectsOfType<BasicEnemy>().Length;
-        enemiesLeft.text = "Enemies\r\nRemaining:\r\n" + enemyCount;
-        enemiesDefeatedTxt.text = "Enemies\r\nDefeated:\r\n" + enemiesDefeated;
-        if (enemyCount == 0)
+        if (SceneManager.GetActiveScene().name == "Arena")
         {
-            waveNumber++;
-            SpawnEnemyWave((int)Mathf.Pow(waveNumber, 2));
+            enemyCount = FindObjectsOfType<BasicEnemy>().Length;
+            enemiesLeft.text = "Enemies\r\nRemaining:\r\n" + enemyCount;
+            enemiesDefeatedTxt.text = "Enemies\r\nDefeated:\r\n" + enemiesDefeated;
+            if (enemyCount == 0)
+            {
+                waveNumber++;
+                SpawnEnemyWave((int)Mathf.Pow(waveNumber, 2));
+            }
         }
     }
 

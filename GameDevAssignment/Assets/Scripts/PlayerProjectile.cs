@@ -31,8 +31,8 @@ public class PlayerProjectile : MonoBehaviour
 
     private void damageEntities()
     {
-        RaycastHit[] hitUp = Physics.SphereCastAll(transform.position, radius, Vector3.up);
-        RaycastHit[] hitDown = Physics.SphereCastAll(transform.position, radius, Vector3.down);
+        RaycastHit[] hitUp = Physics.SphereCastAll(transform.position, radius, Vector3.up, radius);
+        RaycastHit[] hitDown = Physics.SphereCastAll(transform.position, radius, Vector3.down, radius);
         foreach (RaycastHit hit in hitUp)
         {
             if(hit.collider.gameObject.tag == "Enemy")
