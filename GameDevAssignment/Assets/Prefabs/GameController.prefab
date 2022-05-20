@@ -359,7 +359,7 @@ Transform:
   - {fileID: 2775880302755267336}
   - {fileID: 1879239368258163691}
   - {fileID: 8895559283848275549}
-  - {fileID: 1497471241358698776}
+  - {fileID: 3712595482468639260}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -459,13 +459,17 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!1001 &689711739471078473
+--- !u!1001 &3377566606763241293
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
     m_TransformParent: {fileID: 6479971712495538325}
     m_Modifications:
+    - target: {fileID: 895042963431440852, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
+      propertyPath: gm
+      value: 
+      objectReference: {fileID: 2224143866940658013}
     - target: {fileID: 2115089856926010701, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
       propertyPath: m_Name
       value: Canvas 2
@@ -554,12 +558,20 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2328237376209061642, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
+      propertyPath: gm
+      value: 
+      objectReference: {fileID: 2224143866940658013}
+    - target: {fileID: 7095838727455117259, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
+      propertyPath: gm
+      value: 
+      objectReference: {fileID: 2224143866940658013}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
---- !u!224 &1497471241358698776 stripped
+--- !u!224 &3712595482468639260 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2115089856926010705, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
-  m_PrefabInstance: {fileID: 689711739471078473}
+  m_PrefabInstance: {fileID: 3377566606763241293}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6479971712040738909
 PrefabInstance:

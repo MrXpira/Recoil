@@ -6,14 +6,21 @@ using System;
 
 public class GameTimer : MonoBehaviour
 {
-    public TextMeshProUGUI timer;
-    public GameManager gameManager;
+    private TextMeshProUGUI timer;
+    private GameManager gameManager;
     private float time;
     private bool activeTime = true;
 
 
     public GameObject endLevelScreen;
-    // Update is called once per frame
+
+    public void Start()
+    {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+        timer = GameObject.Find("Timer").GetComponent<TextMeshProUGUI>();
+        //endLevelScreen = GameObject.Find("Win Screen").GetComponent<GameObject>();
+    }
+
     void Update()
     {
         if (gameManager.isRunning())

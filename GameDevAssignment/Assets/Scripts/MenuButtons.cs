@@ -5,8 +5,13 @@ using UnityEngine.SceneManagement;
 
 public class MenuButtons : MonoBehaviour
 {
-    public GameManager gm;
+    private GameManager gm;
     public AudioSource click;
+
+    public void Start()
+    {
+        gm = GameObject.Find("GameManager").GetComponent<GameManager>();
+    }
     public void LoadCurrentLevel ()
     {
         click.Play();
