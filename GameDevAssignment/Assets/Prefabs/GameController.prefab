@@ -55,7 +55,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 1e01a3eff9609af4a91cea332a46838e, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -247,7 +247,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 2868e580baee45d449931dc35a5ace81, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 0.994
   m_Pitch: 1
   Loop: 0
@@ -418,7 +418,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 8300000, guid: 8f268095f67575b44b10ea19a4482b2c, type: 3}
-  m_PlayOnAwake: 1
+  m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
   Loop: 0
@@ -601,11 +601,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -3466974866937825323, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: recoilForce
-      value: 2500
+      value: 3500
       objectReference: {fileID: 0}
     - target: {fileID: 3935621445509702730, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: recoilForce
-      value: 750
+      value: 700
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063856, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: sprintKey
@@ -621,19 +621,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 97.77
-      objectReference: {fileID: 0}
-    - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
-      propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 48
+      objectReference: {fileID: 0}
+    - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.70710677
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_LocalRotation.x
@@ -641,7 +641,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_LocalRotation.y
-      value: -0.70710677
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063862, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_LocalRotation.z
@@ -677,11 +677,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8599630678188187488, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: recoilForce
-      value: 475
+      value: 300
       objectReference: {fileID: 0}
     - target: {fileID: 8599630678188187488, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: totalBullets
-      value: 10000
+      value: 36
       objectReference: {fileID: 0}
     - target: {fileID: 8599630678188187494, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_audioClip
@@ -689,7 +689,7 @@ PrefabInstance:
       objectReference: {fileID: 8300000, guid: e196615aab553a14ab4e1aeb462c195c, type: 3}
     - target: {fileID: 9087563369463254548, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9087563369463254548, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_TagString
@@ -713,7 +713,7 @@ PrefabInstance:
       objectReference: {fileID: 8703396277362660349, guid: 0b160f6e0c8c66b409c05f0732ffe4d5, type: 3}
     - target: {fileID: 9087563370696747153, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: recoilForce
-      value: 1500
+      value: 1250
       objectReference: {fileID: 0}
     - target: {fileID: 9087563370696747158, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_Volume
@@ -721,7 +721,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9087563370851674704, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9087563371282915516, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: time

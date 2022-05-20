@@ -2579,7 +2579,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -90
       objectReference: {fileID: 0}
     - target: {fileID: 6479971712206960914, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_IsActive
@@ -2641,6 +2657,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: 6530347535682407716, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_OnValueChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 1061198974}
     - target: {fileID: 8895559283848275549, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_LocalPosition.x
       value: -136.617

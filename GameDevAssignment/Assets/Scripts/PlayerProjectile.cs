@@ -7,7 +7,7 @@ public class PlayerProjectile : MonoBehaviour
     private weaponFire rocketWf;
     public GameObject player;
     public GameObject explosion;
-    private float radius = 5.0f;
+    private float radius = 10.0f;
     void Start()
     {
         rocketWf = GameObject.Find("RocketLauncher").GetComponent<weaponFire>();
