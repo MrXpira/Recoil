@@ -858,6 +858,10 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6479971712495538325}
     m_Modifications:
+    - target: {fileID: 622945724207038501, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2115089856926010701, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
       propertyPath: m_Name
       value: Main Canvas
