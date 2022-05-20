@@ -126,38 +126,6 @@ public class weaponFire : MonoBehaviour
         shotLine.enabled = false;
     }
 
-    // Added a recoil "animation" to the weapon. Super buggy. Depricated
-    /*public IEnumerator WeaponKnockback()
-    {
-        float currentRotation = transform.rotation.x;
-        //Vector3 currentPos = transform.position;
-        double counter = 0;
-        for (int i = (int)weaponKnockback; i > 0; i--)
-        {
-            counter += Time.deltaTime;
-            if (counter >= fireRate)
-            {
-                transform.eulerAngles = new Vector3(currentRotation, 0, 0);
-                //transform.position = currentPos;
-            }
-            transform.Rotate(-weaponKnockbackMulitplyer, 0, 0);
-            //transform.Translate(new Vector3(0, 0, weaponKnockbackHorizMultiplyer), Space.Self);
-            yield return null;
-        }
-        for (int i = (int)weaponKnockback; i > 0; i--)
-        {
-            counter += Time.deltaTime;
-            if (counter >= fireRate)
-            {
-                transform.eulerAngles = new Vector3(currentRotation, 0, 0);
-                //transform.position = currentPos;
-            }
-            transform.Rotate(weaponKnockbackMulitplyer, 0, 0);
-            //transform.position = currentPos;
-            yield return null;
-        }*/
-
-   // }
     public enum weaponType
     {
         TYPE_SINGLEFIRE,
