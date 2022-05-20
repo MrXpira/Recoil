@@ -284,6 +284,11 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147270079}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &260764204 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2178684625887253304, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+  m_PrefabInstance: {fileID: 1456521361}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &401421801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -605,6 +610,17 @@ Transform:
   m_Father: {fileID: 1312979674}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1000266316 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8809001261368769094, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+  m_PrefabInstance: {fileID: 1456521361}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &1232951239 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1623491666786546921, guid: 0fdeb6bf5ee6ece4991bef8a31a0299a, type: 3}
@@ -747,6 +763,38 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 97.77
+      objectReference: {fileID: 0}
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1879239368258163691, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2878074267455518473, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2878074267828900685, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2878074268204013985, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: deathScreen
+      value: 
+      objectReference: {fileID: 2123417371}
+    - target: {fileID: 2878074268204013985, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: takingDamage
+      value: 
+      objectReference: {fileID: 260764204}
+    - target: {fileID: 2878074268204013985, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: healthBarImage
+      value: 
+      objectReference: {fileID: 1000266316}
     - target: {fileID: 6479971712495538324, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_Name
       value: GameController
@@ -1298,3 +1346,8 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &2123417371 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7504968508351303764, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+  m_PrefabInstance: {fileID: 1456521361}
+  m_PrefabAsset: {fileID: 0}
