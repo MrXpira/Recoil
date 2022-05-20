@@ -10,7 +10,7 @@ public class MenuButtons : MonoBehaviour
     public void LevelSelect (int level)
     {
         click.Play();
-        SceneManager.LoadScene(level);
+        SceneManager.LoadScene(gm.currentScene + level);
     }
 
     public void QuitGame ()

@@ -1408,7 +1408,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6479971713350051511, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 8
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7581386399375812451, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 8895559283848275549, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_LocalPosition.x

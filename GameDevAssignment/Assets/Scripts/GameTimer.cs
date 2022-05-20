@@ -27,6 +27,10 @@ public class GameTimer : MonoBehaviour
     }
     private void OnTriggerEnter(Collider other)
     {
+        if (other.gameObject.tag != "Player")
+        {
+            return;
+        }
         activeTime = false;
         gameManager.setStop();
 

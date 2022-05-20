@@ -8,6 +8,7 @@ public class GameManager : MonoBehaviour
 {
     GameState g;
     public GameObject panel;
+    public int currentScene;
 
     // Update is called once per frame
     void Update()
