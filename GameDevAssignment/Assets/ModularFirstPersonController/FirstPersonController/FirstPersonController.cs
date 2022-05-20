@@ -414,7 +414,9 @@ public class FirstPersonController : MonoBehaviour
         Vector3 velocityChange = (targetVelocity - velocity);
         velocityChange.x = Mathf.Clamp(velocityChange.x, -maxVelocityChange, maxVelocityChange);
         velocityChange.z = Mathf.Clamp(velocityChange.z, -maxVelocityChange, maxVelocityChange);
-        //velocityChange.y = 0;
+        
+        
+        velocityChange.y = 0; // Messing with momentum
 
         return velocityChange;
     }
@@ -432,7 +434,7 @@ public class FirstPersonController : MonoBehaviour
         {
             Debug.DrawRay(origin, direction * distance, Color.red);
             _isGrounded = true;
-            Debug.Log("hit ground");
+            //Debug.Log("hit ground");
         }
         else
         {
@@ -449,11 +451,11 @@ public class FirstPersonController : MonoBehaviour
             _isGrounded = false;
         }
 
-/*        // When crouched and using toggle system, will uncrouch for a jump
-        if (!isCrouched)
+        // When crouched and using toggle system, will uncrouch for a jump
+        if (isCrouched)
         {
             Crouch();
-        }*/
+        }
     }
 
     private void Crouch()
@@ -490,7 +492,8 @@ public class FirstPersonController : MonoBehaviour
             // Calculates HeadBob speed during crouched movement
             else if (isCrouched)
             {
-                timer += Time.deltaTime * (bobSpeed * speedReduction);
+                timer = 0;
+                //timer += Time.deltaTime * (bobSpeed * speedReduction);
             }
             // Calculates HeadBob speed during walking
             else
