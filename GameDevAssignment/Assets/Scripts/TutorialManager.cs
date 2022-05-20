@@ -6,11 +6,14 @@ public class TutorialManager : MonoBehaviour
 {
 
     public GameObject[] tutorialMenus;
-    public int currentMenu = 0;
-    public GameManager gameManager;
+    private int currentMenu = 0;
+    private GameManager gameManager;
     public GameObject panel;
-    
-    // Update is called once per frame
+
+    private void Start()
+    {
+        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
+    }
     void Update()
     {
         if (gameManager.isRunning())
