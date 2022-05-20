@@ -1,20 +1,14 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEditor;
+using UnityEngine.UI;
 
 public class SoundManager : MonoBehaviour
 {
-    private GameManager gameManager;
-    private AudioSource audioSource;
-    void Start()
+    public void ChangeVolume(AudioSource audioSource)
     {
-        gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
-        audioSource = GameObject.Find("Audio Source").GetComponent<AudioSource>();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        Slider slider = gameObject.GetComponent<Slider>();
+        audioSource.volume = slider.value;
     }
 }

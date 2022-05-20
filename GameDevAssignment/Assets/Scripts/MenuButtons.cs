@@ -7,10 +7,14 @@ public class MenuButtons : MonoBehaviour
 {
     private GameManager gm;
     public AudioSource click;
+    private GameObject gameMenu;
+
 
     public void Start()
     {
         gm = GameObject.Find("GameManager").GetComponent<GameManager>();
+        gameMenu = GameObject.Find("Main Menu").GetComponent<GameObject>();
+
     }
     public void LoadCurrentLevel ()
     {
@@ -46,5 +50,11 @@ public class MenuButtons : MonoBehaviour
     {
         click.Play();
         SceneManager.LoadScene(0);
+    }
+
+    public void OpenSettings()
+    {
+        settingsScreen.setActive(true);
+        MainMenu.
     }
 }
