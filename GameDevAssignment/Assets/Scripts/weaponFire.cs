@@ -25,7 +25,7 @@ public class weaponFire : MonoBehaviour
     public TextMeshProUGUI ammo;
     public int reloadTime;
     public int totalBullets;
-    public int bulletCount;
+    private int bulletCount;
     public bool reloading;
 
     void Start()
@@ -93,7 +93,7 @@ public class weaponFire : MonoBehaviour
                 if (type == weaponType.TYPE_ROCKET)
                 {
                     Rigidbody projRb = Instantiate(rocket, gunEnd.position, gunEnd.transform.rotation).GetComponent<Rigidbody>();
-                    projRb.AddForce(transform.forward * 40f, ForceMode.Impulse);
+                    projRb.AddForce(transform.forward * 50f, ForceMode.Impulse);
                     gunAudio[0].Play();
                 }
                 bulletCount -= 1;
@@ -113,8 +113,6 @@ public class weaponFire : MonoBehaviour
         {
             bulletCount = totalBullets;
         }
-       
-        ammo.text = "Charges: " + bulletCount;
         reloading = false;
         ws.reloading = false;
     }

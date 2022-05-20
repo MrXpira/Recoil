@@ -11,7 +11,7 @@ public class Ammorb : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.tag == "Player")
+        /*if(other.gameObject.tag == "Player")
         {
             weaponFire wf = other.gameObject.GetComponentInChildren<weaponFire>();
             wf.bulletCount = wf.totalBullets;
@@ -19,6 +19,6 @@ public class Ammorb : MonoBehaviour
             wf.reloading = false;
             wf.ws.reloading = false;
             Destroy(gameObject);
-        }
+        }*/
     }
 }
