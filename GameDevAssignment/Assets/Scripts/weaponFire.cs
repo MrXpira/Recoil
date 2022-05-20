@@ -43,7 +43,6 @@ public class weaponFire : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(bulletCount);
         if (gm.isRunning())
         {
             if (!reloading)

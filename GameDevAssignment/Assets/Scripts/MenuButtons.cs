@@ -40,7 +40,9 @@ public class MenuButtons : MonoBehaviour
     {
         click.Play();
         Debug.Log("Button Pressed");
-        gm.setRunning();
+
+        try { gm.setRunning(); } 
+        catch { Debug.Log("Cant find gm"); return; };
 
     }
 

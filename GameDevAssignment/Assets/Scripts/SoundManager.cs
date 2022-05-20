@@ -6,9 +6,9 @@ using UnityEngine.UI;
 
 public class SoundManager : MonoBehaviour
 {
+    public Slider slider;
     public void ChangeVolume(AudioSource audioSource)
     {
-        Slider slider = gameObject.GetComponent<Slider>();
         audioSource.volume = slider.value;
     }
 }
