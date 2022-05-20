@@ -575,6 +575,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2115089856926010705, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
   m_PrefabInstance: {fileID: 3377566606763241293}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3712595482869546285 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2115089857602687584, guid: 29e0d399c054ab343a50c22d689ce2b7, type: 3}
+  m_PrefabInstance: {fileID: 3377566606763241293}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &6479971712040738909
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -660,8 +671,16 @@ PrefabInstance:
     m_TransformParent: {fileID: 6479971712495538325}
     m_Modifications:
     - target: {fileID: -3466974866937825323, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
+      propertyPath: ammo
+      value: 
+      objectReference: {fileID: 3712595482869546285}
+    - target: {fileID: -3466974866937825323, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: fireRate
-      value: 0.5
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -3466974866937825323, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
+      propertyPath: bulletCount
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 4897978844950063856, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: sprintKey

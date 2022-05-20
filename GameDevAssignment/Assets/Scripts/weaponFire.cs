@@ -42,11 +42,12 @@ public class weaponFire : MonoBehaviour
 
     void Update()
     {
+        Debug.Log(bulletCount);
         if (gm.isRunning())
         {
             if (!reloading)
             {
-                ammo.text = "Charges: " + bulletCount;
+                //ammo.text = "Charges: " + bulletCount;
                 if (Input.GetKeyDown(KeyCode.R) && bulletCount != totalBullets)
                 {
                     ammo.text = "Reloading...";
@@ -95,8 +96,8 @@ public class weaponFire : MonoBehaviour
                     projRb.AddForce(transform.forward * 40f, ForceMode.Impulse);
                     gunAudio[0].Play();
                 }
-
                 bulletCount -= 1;
+                ammo.text = "Charges: " + bulletCount;
             }
         }
     }
