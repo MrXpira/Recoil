@@ -12,7 +12,7 @@ public class PlayerHealth : MonoBehaviour
     private float iTime = 0.2f;
     private float iCurrent = 0.0f;
     public Image healthBarImage;
-
+    public GameObject takingDamage;
     public GameManager gameManager;
     public GameObject deathScreen;
     public GameTimer time;
@@ -45,6 +45,21 @@ public class PlayerHealth : MonoBehaviour
         {
             iCurrent = Time.time + iTime;
             health -= damage;
+            ShowDamageToPlayer();
         }
+    }
+
+    public IEnumerator ShowDamageToPlayer()
+    {
+        if (gameManager.isRunning())
+        {
+            takingDamage.SetActive(true);
+            yield return new WaitForSeconds(1);
+            takingDamage.gameObject.SetActive(false);
+        } else
+        {
+            takingDamage.SetActive(false);
+        }
+        
     }
 }

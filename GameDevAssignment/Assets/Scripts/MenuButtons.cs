@@ -7,12 +7,22 @@ public class MenuButtons : MonoBehaviour
 {
     public GameManager gm;
     public AudioSource click;
-    public void LevelSelect (int level)
+    public void LoadCurrentLevel ()
     {
         click.Play();
-        SceneManager.LoadScene(gm.currentScene + level);
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+    }
+    
+    public void LoadNextLevel()
+    {
+        click.Play();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex + 1);
     }
 
+    public void LoadLevel(int level)
+    {
+        SceneManager.LoadScene(level);
+    }
     public void QuitGame ()
     {
         click.Play();
