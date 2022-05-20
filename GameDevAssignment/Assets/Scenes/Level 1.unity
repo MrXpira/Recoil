@@ -319,17 +319,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 147270079}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &323983429 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3712595482599311171, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &401421801
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -488,11 +477,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 471477591}
   m_Mesh: {fileID: 10209, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &599780769 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5731746886520220669, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &629672618
 GameObject:
   m_ObjectHideFlags: 0
@@ -907,16 +891,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1331906619 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6306776765566709309, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1399255489 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2422113108535471441, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1456521361
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -924,116 +898,6 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 324222003334758422, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1095726867523039697, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1095726867523039697, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: LoadCurrentLevel
-      objectReference: {fileID: 0}
-    - target: {fileID: 1589681928274169544, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: recoilForce
-      value: 2500
-      objectReference: {fileID: 0}
-    - target: {fileID: 1879239368258163692, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_Drag
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1879239368258163692, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_Mass
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 1879239368258163693, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: jumpPower
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 2224143866940658013, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: panel
-      value: 
-      objectReference: {fileID: 599780769}
-    - target: {fileID: 2772707993944174440, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074267455518470, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: overheatSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074267455518470, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: weaponKnockback
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074267455518470, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: weaponKnockbackMulitplyer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074267455518470, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: weaponKnockbackHorizMultiplyer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074268204013985, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: deathScreen
-      value: 
-      objectReference: {fileID: 1399255489}
-    - target: {fileID: 2878074268204013985, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: takingDamage
-      value: 
-      objectReference: {fileID: 1331906619}
-    - target: {fileID: 2878074268204013985, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: healthBarImage
-      value: 
-      objectReference: {fileID: 323983429}
-    - target: {fileID: 2878074268756627852, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: rb
-      value: 
-      objectReference: {fileID: 2054057529}
-    - target: {fileID: 2878074268756627852, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: ammo
-      value: 
-      objectReference: {fileID: 1726164680}
-    - target: {fileID: 2878074268756627852, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: rocket
-      value: 
-      objectReference: {fileID: 8703396277362660349, guid: 0b160f6e0c8c66b409c05f0732ffe4d5, type: 3}
-    - target: {fileID: 2878074268756627852, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: recoilForce
-      value: 1500
-      objectReference: {fileID: 0}
-    - target: {fileID: 3365734256761382525, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: recoilForce
-      value: 475
-      objectReference: {fileID: 0}
-    - target: {fileID: 3365734256761382525, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: totalBullets
-      value: 10000
-      objectReference: {fileID: 0}
-    - target: {fileID: 3365734256761382525, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: overheatSpeed
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3365734256761382525, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: weaponKnockback
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3365734256761382525, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: weaponKnockbackMulitplyer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3654921775603373578, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_text
-      value: 'Main Menu
-
-'
-      objectReference: {fileID: 0}
-    - target: {fileID: 3712595482468639232, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6479971712495538324, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_Name
       value: GameController (1)
@@ -1080,22 +944,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6479971712495538325, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6479971713191151454, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: endLevelScreen
-      value: 
-      objectReference: {fileID: 2099728506}
-    - target: {fileID: 7139173907998140207, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: gameManager
-      value: 
-      objectReference: {fileID: 1943750868}
-    - target: {fileID: 8030860601554541911, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: recoilForce
-      value: 750
-      objectReference: {fileID: 0}
-    - target: {fileID: 8030860601554541911, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: weaponKnockback
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -1352,17 +1200,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1677725517}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!114 &1726164680 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3712595482869546285, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1758722595
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1612,48 +1449,10 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
---- !u!1 &1901004433 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1434845316861412375, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1901004437
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1901004433}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0a1c48fc2e2a7a64eacb3c91441504f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &1943750868 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2224143866940658013, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f11af16f09eb9b459b332cb3d1d8328, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &2018036864 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6479971712495538325, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
   m_PrefabInstance: {fileID: 6479971712033332082}
-  m_PrefabAsset: {fileID: 0}
---- !u!54 &2054057529 stripped
-Rigidbody:
-  m_CorrespondingSourceObject: {fileID: 1879239368258163692, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2099728506 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2772707993944174440, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-  m_PrefabInstance: {fileID: 1456521361}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6479971712033332082
 PrefabInstance:
