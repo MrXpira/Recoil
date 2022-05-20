@@ -1135,18 +1135,6 @@ PrefabInstance:
       propertyPath: spawnPoints.Array.data[2]
       value: 
       objectReference: {fileID: 570549623}
-    - target: {fileID: 2878074267455518472, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0.103
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074267455518473, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2878074267828900685, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6479971712495538324, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_Name
       value: GameController
