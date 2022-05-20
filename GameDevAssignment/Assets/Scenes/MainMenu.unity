@@ -1052,8 +1052,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3872c3a5eddc1664ea78f00ddbc8577d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gm: {fileID: 1835974283}
   click: {fileID: 1264850115}
+  mainMenu: {fileID: 0}
+  settingsScreen: {fileID: 0}
 --- !u!1 &1582919630
 GameObject:
   m_ObjectHideFlags: 0
@@ -1186,17 +1187,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e33916c65886ce9408f23298b95dd437, type: 3}
---- !u!114 &1835974283 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5129816444285497600, guid: e33916c65886ce9408f23298b95dd437, type: 3}
-  m_PrefabInstance: {fileID: 1835974282}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6f11af16f09eb9b459b332cb3d1d8328, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2058881542
 GameObject:
   m_ObjectHideFlags: 0
@@ -1333,12 +1323,16 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1494524014}
+    - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadNextLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 7584555796373311680, guid: 1e32c344adfa33240be3cb933047fca8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
       value: 1
