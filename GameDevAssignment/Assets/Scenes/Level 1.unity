@@ -924,6 +924,14 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1095726867523039697, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1095726867523039697, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: LoadCurrentLevel
+      objectReference: {fileID: 0}
     - target: {fileID: 2224143866940658013, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: panel
       value: 
@@ -956,6 +964,12 @@ PrefabInstance:
       propertyPath: rocket
       value: 
       objectReference: {fileID: 8703396277362660349, guid: 0b160f6e0c8c66b409c05f0732ffe4d5, type: 3}
+    - target: {fileID: 3654921775603373578, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
+      propertyPath: m_text
+      value: 'Main Menu
+
+'
+      objectReference: {fileID: 0}
     - target: {fileID: 3712595482468639232, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_IsActive
       value: 1
