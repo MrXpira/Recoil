@@ -2788,11 +2788,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2878074268756627852, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: totalBullets
-      value: 0
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 3365734256761382525, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: totalBullets
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 6479971712495538324, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_Name
@@ -2848,7 +2848,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8030860601554541911, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: totalBullets
-      value: 0
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 8895559283848275549, guid: d6ecb5728d9dc8440953907099b27220, type: 3}
       propertyPath: m_LocalPosition.x
