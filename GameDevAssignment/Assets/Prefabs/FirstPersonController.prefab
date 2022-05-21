@@ -157,12 +157,8 @@ MonoBehaviour:
   zoomFOV: 30
   zoomStepTime: 5
   playerCanMove: 1
-  walkSpeed: 5
   maxVelocityChange: 10
-  enableSprint: 1
-  unlimitedSprint: 1
   sprintKey: 9
-  sprintSpeed: 7
   sprintDuration: 5
   sprintCooldown: 0.5
   sprintFOV: 80
@@ -175,7 +171,6 @@ MonoBehaviour:
   sprintBarHeightPercent: 0.02
   enableJump: 1
   jumpKey: 32
-  jumpPower: 5
   enableCrouch: 1
   holdToCrouch: 1
   crouchKey: 306
@@ -729,133 +724,6 @@ MonoBehaviour:
   - {fileID: 4224726978930710717}
   - {fileID: 9087563369463254548}
   reloading: 0
---- !u!82 &9087563369463254553
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9087563369463254548}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 8300000, guid: 73b0e478c9b0c4242bc3c687a6869e81, type: 3}
-  m_PlayOnAwake: 0
-  m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
-  rolloffMode: 0
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!114 &9087563369463254555
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9087563369463254548}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 867f6aa3024cd59458d592b4b7d34fe8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  ws: {fileID: 9087563369407769252}
-  recoilForce: 100
-  damage: 10
-  fireRate: 5
-  weaponRange: 50
-  hitForce: 100
-  gunEnd: {fileID: 9087563370335379876}
-  rocket: {fileID: 8703396277362660349, guid: 0b160f6e0c8c66b409c05f0732ffe4d5, type: 3}
-  rb: {fileID: 0}
-  type: 1
-  ammo: {fileID: 0}
-  reloadTime: 5
-  totalBullets: 4
-  bulletCount: 0
-  reloading: 0
-  overheatSpeed: 150
-  weaponKnockback: 10
-  weaponKnockbackHorizMultiplyer: 1
-  weaponKnockbackMulitplyer: 0.5
 --- !u!1 &9087563370335379879
 GameObject:
   m_ObjectHideFlags: 0
@@ -893,22 +761,18 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 9087563369407769255}
     m_Modifications:
+    - target: {fileID: 5901630931677654699, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
+      propertyPath: ws
+      value: 
+      objectReference: {fileID: 9087563369407769252}
+    - target: {fileID: 5901630931677654699, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
+      propertyPath: gunEnd
+      value: 
+      objectReference: {fileID: 9087563370335379876}
     - target: {fileID: 8399196937370011968, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
       propertyPath: ws
       value: 
       objectReference: {fileID: 9087563369407769252}
-    - target: {fileID: 8399196937370011968, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
-      propertyPath: fireRate
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8399196937370011968, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
-      propertyPath: reloadTime
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8399196937370011968, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
-      propertyPath: totalBullets
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 8399196937370011982, guid: 74aa312a03d73a140a5b36e62affc8f5, type: 3}
       propertyPath: m_RootOrder
       value: 3
@@ -1241,14 +1105,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
---- !u!1 &9087563370851674704 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3172076167250809106, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
-  m_PrefabInstance: {fileID: 5915751662856747842}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &9087563370851251824 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3172076167250316594, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
+  m_PrefabInstance: {fileID: 5915751662856747842}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &9087563370851674704 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3172076167250809106, guid: d8dd2f7f2c977cd49a12730892c6b9e1, type: 3}
   m_PrefabInstance: {fileID: 5915751662856747842}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &8599630676776785083

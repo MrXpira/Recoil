@@ -675,6 +675,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -610
       objectReference: {fileID: 0}
+    - target: {fileID: 6590100726864816624, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
+      propertyPath: fireRate
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6590100726864816624, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
+      propertyPath: recoilForce
+      value: 3500
+      objectReference: {fileID: 0}
     - target: {fileID: 8599630678188187488, guid: 2d1ee84c00fb4f948a7827acbdd29a73, type: 3}
       propertyPath: recoilForce
       value: 300
