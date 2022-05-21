@@ -58,7 +58,7 @@ public class FirstPersonController : MonoBehaviour
     #region Movement Variables
 
     public bool playerCanMove = true;
-    private float walkSpeed = 10f;
+    private float walkSpeed = 8f;
     public float maxVelocityChange = 100000f;
 
     // Internal Variables
@@ -70,7 +70,7 @@ public class FirstPersonController : MonoBehaviour
     #region Sprint
 
     public KeyCode sprintKey = KeyCode.LeftShift;
-    private float sprintSpeed = 13f;
+    private float sprintSpeed = 11f;
     public float sprintDuration = 5f;
     public float sprintCooldown = .5f;
     public float sprintFOV = 80f;
