@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641258, b: 0.5748172, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -231,7 +231,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5832582759045294041, guid: 0ca5ad27ae8549f42ac18fd459b4504c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -33.13894
+      value: -32.26
       objectReference: {fileID: 0}
     - target: {fileID: 5832582759045294041, guid: 0ca5ad27ae8549f42ac18fd459b4504c, type: 3}
       propertyPath: m_LocalPosition.y
@@ -308,7 +308,7 @@ Transform:
   m_GameObject: {fileID: 313610203}
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0.1, y: 0, z: -20}
-  m_LocalScale: {x: 1, y: 120, z: 40}
+  m_LocalScale: {x: 3, y: 120, z: 40}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 4
@@ -591,7 +591,7 @@ Transform:
   m_GameObject: {fileID: 665916912}
   m_LocalRotation: {x: -0, y: 0.7071068, z: -0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 20}
-  m_LocalScale: {x: 1, y: 120, z: 40}
+  m_LocalScale: {x: 3, y: 120, z: 40}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 3
@@ -748,7 +748,7 @@ Transform:
   m_GameObject: {fileID: 697883157}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -20, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 120, z: 40}
+  m_LocalScale: {x: 3, y: 120, z: 40}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 2
@@ -843,7 +843,7 @@ Transform:
   m_GameObject: {fileID: 717205664}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -60, y: 80, z: 20}
-  m_LocalScale: {x: 160, y: 40, z: 1}
+  m_LocalScale: {x: 160, y: 40, z: 3}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 9
@@ -938,7 +938,7 @@ Transform:
   m_GameObject: {fileID: 737811499}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -140, y: 80, z: 0}
-  m_LocalScale: {x: 1, y: 40, z: 40}
+  m_LocalScale: {x: 3, y: 40, z: 40}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 11
@@ -1067,7 +1067,7 @@ Transform:
   m_GameObject: {fileID: 807791673}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -60, y: 80, z: -20}
-  m_LocalScale: {x: 160, y: 40, z: 1}
+  m_LocalScale: {x: 160, y: 40, z: 3}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 8
@@ -1190,7 +1190,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4100029132134799802, guid: abe4d31b2f35e32448b3222aca8bf24d, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 120.86106
+      value: 119.82
       objectReference: {fileID: 0}
     - target: {fileID: 4100029132134799802, guid: abe4d31b2f35e32448b3222aca8bf24d, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1869,7 +1869,7 @@ Transform:
   m_GameObject: {fileID: 1485333928}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 20, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 120, z: 40}
+  m_LocalScale: {x: 3, y: 120, z: 40}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 1
@@ -2247,7 +2247,7 @@ Transform:
   m_GameObject: {fileID: 1560411458}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 20, y: 79.74788, z: 0.63}
-  m_LocalScale: {x: 1, y: 40, z: 40}
+  m_LocalScale: {x: 3, y: 40, z: 40}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 12
@@ -2342,7 +2342,7 @@ Transform:
   m_GameObject: {fileID: 1586756958}
   m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
   m_LocalPosition: {x: -60, y: 100, z: 0}
-  m_LocalScale: {x: 160, y: 40, z: 1}
+  m_LocalScale: {x: 160, y: 40, z: 3}
   m_Children: []
   m_Father: {fileID: 815831945}
   m_RootOrder: 10
